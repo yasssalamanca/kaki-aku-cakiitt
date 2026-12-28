@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="id" data-theme="day">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffe6ee" id="meta-theme-color" />
+  <meta name="description" content="klinik kaki mini penuh warna pink buat nemenin dan ngehibur sayanggg yang lagi pegell" />
+  <title>klinik kaki sayanggg ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mali:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- subtle floating pastel background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-dot d1"></span>
+    <span class="ambient-dot d2"></span>
+    <span class="ambient-dot d3"></span>
+    <span class="ambient-dot d4"></span>
+    <span class="ambient-heart h1">♡</span>
+    <span class="ambient-heart h2">✦</span>
+    <span class="ambient-heart h3">♡</span>
+    <span class="ambient-heart h4">✿</span>
+  </div>
+
+  <!-- fx layers -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="floating-hearts-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- compact top bar -->
+    <header class="topbar">
+      <a href="#top" class="brand-pill" aria-label="kembali ke atas">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>klinik sayanggg</span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-sound" class="icon-btn" aria-label="nyalakan atau matikan suara lucu" aria-pressed="true" title="suara">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M18.8 5.5a9.5 9.5 0 0 1 0 13"></path>
+          </svg>
+          <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+            <path d="m21 9-6 6"></path>
+            <path d="m15 9 6 6"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-theme" class="icon-btn" aria-label="ganti mode bobok malam" aria-pressed="false" title="mode bobok">
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="content-stack">
+      <!-- hero card -->
+      <section class="card hero-card">
+        <div class="sticker-badge">edisi khusus buat sayanggg</div>
+
+        <!-- cute kawaii mascot illustration -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 260 152" class="mascot-svg">
+            <!-- soft cloud cushion -->
+            <ellipse cx="130" cy="134" rx="92" ry="14" class="svg-shadow" />
+            <!-- floating mini decorations -->
+            <g class="float-slow">
+              <path d="M36 42c0-5 7-8 10-3 3-5 10-2 10 3 0 6-10 11-10 11s-10-5-10-11Z" fill="#ff8fb7" />
+            </g>
+            <g class="float-delay">
+              <path d="M214 34c0-4 5.5-6.5 8-2.5 2.5-4 8-1.5 8 2.5 0 4.5-8 8.5-8 8.5s-8-4-8-8.5Z" fill="#ffa9c6" />
+            </g>
+            <text x="58" y="28" fill="#ffb86b" font-size="16" class="twinkle">✦</text>
+            <text x="192" y="64" fill="#f78fb3" font-size="14" class="twinkle-delay">✧</text>
+            <circle cx="28" cy="86" r="5" fill="#ffd1e1" class="float-slow" />
+            <circle cx="232" cy="96" r="6" fill="#ffe6b5" class="float-delay" />
+
+            <!-- adorable chubby pink bunny-mochi -->
+            <g class="mochi-bob">
+              <!-- bunny ears -->
+              <ellipse cx="90" cy="40" rx="14" ry="26" transform="rotate(-14 90 40)" fill="#fff5f8" stroke="#c9809a" stroke-width="3.2" />
+              <ellipse cx="90" cy="41" rx="7" ry="16" transform="rotate(-14 90 41)" fill="#ffb9d0" />
+              <ellipse cx="132" cy="36" rx="14" ry="26" transform="rotate(14 132 36)" fill="#fff5f8" stroke="#c9809a" stroke-width="3.2" />
+              <ellipse cx="132" cy="37" rx="7" ry="16" transform="rotate(14 132 37)" fill="#ffb9d0" />
+
+              <!-- body -->
+              <path d="M62 94c0-29 22-48 50-48s50 19 50 48c0 24-16 38-50 38s-50-14-50-38Z" fill="#fff7fa" stroke="#c9809a" stroke-width="3.4" />
+
+              <!-- little pink bow on ear -->
+              <g transform="translate(124 44) rotate(16)">
+                <ellipse cx="-8" cy="0" rx="7.5" ry="5" fill="#f4729f" stroke="#b9567b" stroke-width="2" />
+                <ellipse cx="8" cy="0" rx="7.5" ry="5" fill="#f4729f" stroke="#b9567b" stroke-width="2" />
+                <circle cx="0" cy="0" r="3.8" fill="#ffd6e5" stroke="#b9567b" stroke-width="2" />
+              </g>
+
+              <!-- eyes -->
+              <circle cx="94" cy="84" r="4.8" fill="#5a3846" />
+              <circle cx="92.5" cy="82.5" r="1.7" fill="#ffffff" />
+              <circle cx="130" cy="84" r="4.8" fill="#5a3846" />
+              <circle cx="128.5" cy="82.5" r="1.7" fill="#ffffff" />
+
+              <!-- rosy cheeks -->
+              <ellipse cx="81" cy="94" rx="8.5" ry="5" fill="#ffa8c4" opacity="0.72" />
+              <ellipse cx="143" cy="94" rx="8.5" ry="5" fill="#ffa8c4" opacity="0.72" />
+
+              <!-- sweet smile -->
+              <path d="M104 94c3 4 5.5 4 8 0 2.5 4 5 4 8 0" fill="none" stroke="#5a3846" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- paws hugging heart -->
+              <path d="M112 103c-4-7-15-5-15 4 0 8 15 16 15 16s15-8 15-16c0-9-11-11-15-4Z" fill="#ff7aa8" stroke="#b9567b" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M105 107c1-2 3-3 4-2" fill="none" stroke="#ffe5ef" stroke-width="2" stroke-linecap="round" />
+              <ellipse cx="94" cy="113" rx="8" ry="6" fill="#fff7fa" stroke="#c9809a" stroke-width="2.6" />
+              <ellipse cx="130" cy="113" rx="8" ry="6" fill="#fff7fa" stroke="#c9809a" stroke-width="2.6" />
+            </g>
+
+            <!-- cute tiny foot in cozy pastel sock with band-aid -->
+            <g class="foot-wiggle" transform="translate(174 68)">
+              <path d="M8 2c0-2 2-4 5-4h22c3 0 5 2 5 4v26c0 8 6 12 14 14 9 2 14 8 14 15 0 9-8 14-18 14h-32c-10 0-15-7-15-16 0-8 5-15 5-25V2Z" fill="#ffe1ec" stroke="#c9809a" stroke-width="3.2" stroke-linejoin="round" />
+              <!-- cozy sock cuff -->
+              <rect x="6" y="-2" width="36" height="14" rx="7" fill="#f79aba" stroke="#b9567b" stroke-width="2.6" />
+              <line x1="15" y1="0" x2="15" y2="10" stroke="#ffe7f0" stroke-width="2" stroke-linecap="round" />
+              <line x1="24" y1="0" x2="24" y2="10" stroke="#ffe7f0" stroke-width="2" stroke-linecap="round" />
+              <line x1="33" y1="0" x2="33" y2="10" stroke="#ffe7f0" stroke-width="2" stroke-linecap="round" />
+              <!-- heel patch -->
+              <path d="M8 46c7 0 13 6 13 13 0 5-2 9-5 11-7-1-12-7-12-15 0-4 2-7 4-9Z" fill="#f79aba" opacity="0.55" />
+              <!-- toe patch -->
+              <path d="M51 44c8 1 14 7 14 14 0 6-5 11-12 12-4-4-6-9-6-15 0-4 2-8 4-11Z" fill="#f79aba" opacity="0.55" />
+              <!-- tiny cute band-aid -->
+              <g transform="translate(30 42) rotate(-24)">
+                <rect x="-12" y="-5.5" width="24" height="11" rx="5.5" fill="#fff0c9" stroke="#d49e6a" stroke-width="1.8" />
+                <rect x="-4.5" y="-5.5" width="9" height="11" fill="#ffe2a8" stroke="#d49e6a" stroke-width="1.2" />
+                <circle cx="-8.5" cy="0" r="1" fill="#d49e6a" />
+                <circle cx="8.5" cy="0" r="1" fill="#d49e6a" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <h1 class="hero-title">haii sayanggg, kakinya masih pegell yaa?</h1>
+        <p class="hero-sub">
+          sini dulu bentarr, rebahan yang nyaman yaa. aku bikinin pojok kecil serba pink biar sayanggg senyum lagii & lupa pegellnya sebentarr ♡
+        </p>
+
+        <div class="hero-actions">
+          <a href="#sec-pegel" id="btn-start-check" class="btn btn-primary">cek pegell sekarang</a>
+          <a href="#sec-voucher" id="btn-jump-voucher" class="btn btn-soft">langsung minta pijat</a>
+        </div>
+      </section>
+
+      <!-- sticky quick jump nav -->
+      <nav id="hero-quick-nav" class="quick-nav" aria-label="navigasi bagian">
+        <a href="#sec-pegel" class="nav-pill" data-nav="sec-pegel">pegell</a>
+        <a href="#sec-periksa" class="nav-pill" data-nav="sec-periksa">periksa</a>
+        <a href="#sec-gacha" class="nav-pill" data-nav="sec-gacha">funfact</a>
+        <a href="#sec-game" class="nav-pill" data-nav="sec-game">main</a>
+        <a href="#sec-voucher" class="nav-pill" data-nav="sec-voucher">voucher</a>
+      </nav>
+
+      <!-- section 1: mood & pegel meter -->
+      <section id="sec-pegel" class="card section-card">
+        <div class="section-head">
+          <span class="mini-tag">01 · cek kondisi</span>
+          <h2>seberapa pegell kaki sayanggg?</h2>
+          <p class="section-desc">geser aja sesuai rasa pegellnya sekarang yaa, jangan ditahan-tahan</p>
+        </div>
+
+        <div class="meter-box">
+          <div class="meter-top">
+            <svg id="mood-face-svg" viewBox="0 0 110 110" class="mood-face" role="img" aria-label="ekspresi mood kaki">
+              <circle cx="55" cy="55" r="46" class="face-base" />
+              <!-- sparkles (level 1-2) -->
+              <g id="face-sparkle-l" class="face-extra">
+                <text x="8" y="34" fill="#ffae5f" font-size="16">✦</text>
+              </g>
+              <g id="face-sparkle-r" class="face-extra">
+                <text x="88" y="28" fill="#ff7aa8" font-size="14">♡</text>
+              </g>
+              <!-- sweat drop (level 7-8) -->
+              <path id="face-sweat" class="face-extra hidden" d="M84 28c0 0 8 10 8 16a8 8 0 1 1-16 0c0-6 8-16 8-16Z" fill="#9edcff" stroke="#5b9cc4" stroke-width="2" />
+              <!-- cheeks -->
+              <ellipse id="face-cheek-l" cx="29" cy="65" rx="10" ry="6" fill="#ff96b8" opacity="0.6" />
+              <ellipse id="face-cheek-r" cx="81" cy="65" rx="10" ry="6" fill="#ff96b8" opacity="0.6" />
+              <!-- brows -->
+              <path id="face-brow-l" d="M29 41q7-4 14 0" fill="none" stroke="#5a3846" stroke-width="3.2" stroke-linecap="round" />
+              <path id="face-brow-r" d="M67 41q7-4 14 0" fill="none" stroke="#5a3846" stroke-width="3.2" stroke-linecap="round" />
+              <!-- eyes -->
+              <g id="face-eye-l">
+                <circle cx="36" cy="53" r="5.5" fill="#5a3846" />
+                <circle cx="34" cy="51" r="2" fill="#fff" />
+              </g>
+              <g id="face-eye-r">
+                <circle cx="74" cy="53" r="5.5" fill="#5a3846" />
+                <circle cx="72" cy="51" r="2" fill="#fff" />
+              </g>
+              <!-- tears (level 9-10) -->
+              <ellipse id="face-tear-l" class="face-extra hidden" cx="32" cy="66" rx="4" ry="7" fill="#9edcff" />
+              <ellipse id="face-tear-r" class="face-extra hidden" cx="78" cy="66" rx="4" ry="7" fill="#9edcff" />
+              <!-- mouth -->
+              <path id="face-mouth" d="M43 72q12 8 24 0" fill="none" stroke="#5a3846" stroke-width="3.6" stroke-linecap="round" />
+            </svg>
+
+            <div class="meter-info">
+              <div id="pegel-value" class="level-badge">level 5 / 10</div>
+              <h3 id="pegel-title" class="meter-title">lumayan berat yaa</h3>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <input type="range" id="pegel-slider" class="pink-slider" min="1" max="10" value="5" aria-label="slider level pegel kaki dari 1 sampai 10" />
+            <div class="slider-scale" aria-hidden="true">
+              <span>aman</span>
+              <span>lumayan</span>
+              <span>darurat peluk</span>
+            </div>
+          </div>
+
+          <p id="pegel-msg" class="meter-msg">
+            aduhh mulai berasa berat banget yaa, sini deh dipijitin pelan-pelan sambil ditemenin ♡
+          </p>
+
+          <button type="button" id="btn-emergency-hug" class="btn btn-soft btn-full hidden">
+            pencet tombol darurat peluk ♡
+          </button>
+        </div>
+
+        <!-- quick comfort checklist -->
+        <div class="checklist-box">
+          <div class="checklist-head">
+            <span class="sub-label">udah coba ini belum sayanggg?</span>
+            <span id="checklist-status" class="tiny-counter">0/4</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="checklist-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div id="comfort-checklist" class="check-grid">
+            <button type="button" class="check-pill" data-check="air" aria-pressed="false">
+              <span class="check-circle" aria-hidden="true"></span>
+              <span>minum air hangat</span>
+            </button>
+            <button type="button" class="check-pill" data-check="bantal" aria-pressed="false">
+              <span class="check-circle" aria-hidden="true"></span>
+              <span>ganjel pake bantal</span>
+            </button>
+            <button type="button" class="check-pill" data-check="kaos" aria-pressed="false">
+              <span class="check-circle" aria-hidden="true"></span>
+              <span>lepas kaos ketat</span>
+            </button>
+            <button type="button" class="check-pill" data-check="senyum" aria-pressed="false">
+              <span class="check-circle" aria-hidden="true"></span>
+              <span>senyum bentar aja</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- section 2: interactive foot clinic -->
+      <section id="sec-periksa" class="card section-card">
+        <div class="section-head">
+          <div class="head-row">
+            <span class="mini-tag">02 · klinik kaki virtual</span>
+            <span id="checked-progress" class="tiny-counter">0/5 dicek</span>
+          </div>
+          <h2>bagian mana yang paling cakittt?</h2>
+          <p class="section-desc">tap bagian kakinya di bawah (atau tombolnya), nanti dokter cinta kasih diagnosis ngaco tapi gemass</p>
+        </div>
+
+        <div class="foot-stage">
+          <svg id="foot-svg" viewBox="0 0 320 245" class="foot-svg" role="img" aria-label="peta bagian kaki interaktif">
+            <defs>
+              <linearGradient id="footGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffeef3" />
+                <stop offset="100%" stop-color="#ffd1e1" />
+              </linearGradient>
+              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- soft floor shadow -->
+            <ellipse cx="168" cy="218" rx="112" ry="13" class="svg-shadow" />
+
+            <!-- adorable pastel leg & foot silhouette -->
+            <path d="M96 24
+                     C96 14 152 14 152 24
+                     L156 96
+                     C158 118 164 134 182 145
+                     C202 157 224 166 248 167
+                     C270 168 286 177 286 192
+                     C286 207 272 214 252 214
+                     C226 214 205 204 176 204
+                     C148 204 128 214 102 214
+                     C76 214 66 199 68 180
+                     C70 160 88 144 92 120
+                     Z"
+                  fill="url(#footGrad)" stroke="#c77e99" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+
+            <!-- cute frill sock cuff at top -->
+            <path d="M88 26 Q124 38 160 26" fill="none" stroke="#f79aba" stroke-width="14" stroke-linecap="round" />
+            <path d="M88 26 Q124 38 160 26" fill="none" stroke="#c77e99" stroke-width="3" stroke-linecap="round" />
+            <circle cx="102" cy="29" r="3" fill="#fff7fa" />
+            <circle cx="124" cy="32" r="3" fill="#fff7fa" />
+            <circle cx="146" cy="29" r="3" fill="#fff7fa" />
+
+            <!-- cute tiny toe separator lines -->
+            <path d="M266 173 C268 182 268 190 265 196" fill="none" stroke="#d99ab1" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M276 179 C277 186 277 192 275 197" fill="none" stroke="#d99ab1" stroke-width="2" stroke-linecap="round" />
+
+            <!-- subtle blush on calf & heel -->
+            <ellipse cx="122" cy="96" rx="14" ry="7" fill="#ff97b8" opacity="0.28" />
+            <ellipse cx="102" cy="193" rx="16" ry="8" fill="#ff97b8" opacity="0.25" />
+
+            <!-- 5 interactive clickable hotspots -->
+            <g class="foot-zone" data-zone="betis" role="button" tabindex="0" aria-label="pilih bagian betis">
+              <circle class="zone-ring" cx="124" cy="78" r="24" />
+              <circle class="zone-hit" cx="124" cy="78" r="30" />
+              <circle class="zone-dot" cx="124" cy="78" r="9" />
+              <text x="124" y="82" text-anchor="middle" class="zone-num">1</text>
+            </g>
+
+            <g class="foot-zone" data-zone="pergelangan" role="button" tabindex="0" aria-label="pilih bagian pergelangan">
+              <circle class="zone-ring" cx="130" cy="144" r="22" />
+              <circle class="zone-hit" cx="130" cy="144" r="28" />
+              <circle class="zone-dot" cx="130" cy="144" r="9" />
+              <text x="130" y="148" text-anchor="middle" class="zone-num">2</text>
+            </g>
+
+            <g class="foot-zone" data-zone="tumit" role="button" tabindex="0" aria-label="pilih bagian tumit">
+              <circle class="zone-ring" cx="96" cy="191" r="21" />
+              <circle class="zone-hit" cx="96" cy="191" r="28" />
+              <circle class="zone-dot" cx="96" cy="191" r="9" />
+              <text x="96" y="195" text-anchor="middle" class="zone-num">3</text>
+            </g>
+
+            <g class="foot-zone" data-zone="telapak" role="button" tabindex="0" aria-label="pilih bagian telapak">
+              <circle class="zone-ring" cx="182" cy="192" r="22" />
+              <circle class="zone-hit" cx="182" cy="192" r="28" />
+              <circle class="zone-dot" cx="182" cy="192" r="9" />
+              <text x="182" y="196" text-anchor="middle" class="zone-num">4</text>
+            </g>
+
+            <g class="foot-zone" data-zone="jari" role="button" tabindex="0" aria-label="pilih bagian jari-jari">
+              <circle class="zone-ring" cx="262" cy="191" r="22" />
+              <circle class="zone-hit" cx="262" cy="191" r="28" />
+              <circle class="zone-dot" cx="262" cy="191" r="9" />
+              <text x="262" y="195" text-anchor="middle" class="zone-num">5</text>
+            </g>
+
+            <!-- cute movable band-aid sticker that hops to selected zone -->
+            <g id="foot-bandaid" class="foot-bandaid hidden" transform="translate(182 192) rotate(-18)">
+              <rect x="-18" y="-8.5" width="36" height="17" rx="8.5" fill="#fff0c6" stroke="#d19863" stroke-width="2.2" />
+              <rect x="-6.5" y="-8.5" width="13" height="17" fill="#ffe1a3" stroke="#d19863" stroke-width="1.5" />
+              <circle cx="-12.5" cy="0" r="1.4" fill="#d19863" />
+              <circle cx="12.5" cy="0" r="1.4" fill="#d19863" />
+              <path d="M-2 -1c0-1.5 2-2.2 2-.8 0-1.4 2-.7 2 .8 0 1.6-2 2.8-2 2.8s-2-1.2-2-2.8Z" fill="#f4729f" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- easy thumb-friendly chip row -->
+        <div class="zone-chips" role="group" aria-label="pilih area kaki">
+          <button type="button" class="chip zone-chip" data-zone="betis">1. betis</button>
+          <button type="button" class="chip zone-chip" data-zone="pergelangan">2. pergelangan</button>
+          <button type="button" class="chip zone-chip" data-zone="tumit">3. tumit</button>
+          <button type="button" class="chip zone-chip" data-zone="telapak">4. telapak</button>
+          <button type="button" class="chip zone-chip" data-zone="jari">5. jari-jari</button>
+        </div>
+
+        <!-- diagnosis prescription card -->
+        <div id="diagnosis-card" class="diagnosis-card">
+          <div id="diag-empty" class="diag-empty">
+            <span class="diag-empty-emoji" aria-hidden="true">🩺</span>
+            <p>dokter cinta siap periksa nihh. tap salah satu nomor di atas yaa sayanggg!</p>
+          </div>
+
+          <div id="diag-content" class="diag-content hidden">
+            <div class="diag-header">
+              <div>
+                <span class="diag-label">hasil periksa dokter cinta</span>
+                <h3 id="diag-zone-name" class="diag-title">telapak kaki</h3>
+              </div>
+              <span id="diag-code" class="code-pill">syg-001</span>
+            </div>
+
+            <div class="diag-bubble">
+              <span class="tiny-heading">diagnosis:</span>
+              <p id="diag-funny" class="diag-funny"></p>
+            </div>
+
+            <div class="diag-tip-box">
+              <span class="tiny-heading">tips beneran biar enakan:</span>
+              <p id="diag-tip" class="diag-tip"></p>
+            </div>
+
+            <div class="diag-rx">
+              <span class="tiny-heading">resep wajib:</span>
+              <div id="diag-rx-list" class="rx-pills"></div>
+            </div>
+
+            <div class="diag-actions">
+              <button type="button" id="btn-diag-reroll" class="btn btn-soft btn-sm">diagnosis lain</button>
+              <button type="button" id="btn-diag-claim" class="btn btn-primary btn-sm">klaim pijat area ini</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- section 3: gacha funfact & gombalan -->
+      <section id="sec-gacha" class="card section-card">
+        <div class="section-head">
+          <div class="head-row">
+            <span class="mini-tag">03 · gacha hiburan</span>
+            <span id="gacha-progress" class="tiny-counter">0 dibuka</span>
+          </div>
+          <h2>kartu funfact & receh buat sayanggg</h2>
+          <p class="section-desc">klik kartunya buat dibalik, siapa tau dapet fakta unik atau gombalan rahasia ♡</p>
+        </div>
+
+        <div class="chip-scroll" role="group" aria-label="kategori kartu gacha">
+          <button type="button" class="chip gacha-filter is-active" data-cat="semua">semua</button>
+          <button type="button" class="chip gacha-filter" data-cat="funfact">funfact kaki</button>
+          <button type="button" class="chip gacha-filter" data-cat="receh">receh lucu</button>
+          <button type="button" class="chip gacha-filter" data-cat="gombal">gombal dikit</button>
+        </div>
+
+        <div class="flip-scene">
+          <div id="gacha-card" class="flip-card" role="button" tabindex="0" aria-label="ketuk kartu gacha untuk membuka isi kartu">
+            <!-- front -->
+            <div class="flip-face flip-front">
+              <div class="gacha-front-top">
+                <span class="rarity-pill" id="gacha-rarity-front">mystery card</span>
+                <span class="spark-icon" aria-hidden="true">✦</span>
+              </div>
+              <div class="gacha-front-center">
+                <div class="envelope-doodle" aria-hidden="true">💌</div>
+                <p id="gacha-front-hint" class="front-title">tap buat buka kartunya yaa</p>
+                <span class="front-sub">isi kartu lagi nungguin senyum sayanggg</span>
+              </div>
+              <div class="gacha-front-dots" aria-hidden="true">♡ · ✿ · ♡</div>
+            </div>
+
+            <!-- back -->
+            <div class="flip-face flip-back">
+              <div class="gacha-back-top">
+                <span id="gacha-cat-badge" class="cat-pill">funfact kaki</span>
+                <span id="gacha-rarity-back" class="rarity-pill">langka</span>
+              </div>
+              <div class="gacha-back-body">
+                <div id="gacha-emoji" class="gacha-emoji" aria-hidden="true">🦶</div>
+                <p id="gacha-text" class="gacha-text"></p>
+                <p id="gacha-sub" class="gacha-sub"></p>
+              </div>
+              <div class="gacha-back-foot">
+                <button type="button" id="btn-gacha-like" class="like-pill" aria-label="simpan kartu favorit">
+                  <span id="like-heart-icon" aria-hidden="true">♡</span>
+                  <span id="like-label">lucuu banget</span>
+                </button>
+                <span id="gacha-like-count" class="tiny-counter"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gacha-actions">
+          <button type="button" id="btn-gacha-draw" class="btn btn-primary btn-grow">putar gacha lagi ✦</button>
+          <button type="button" id="btn-gacha-favs" class="btn btn-soft">
+            fav (<span id="fav-count">0</span>)
+          </button>
+        </div>
+
+        <div id="fav-panel" class="fav-panel hidden">
+          <div class="fav-head">
+            <span class="sub-label">kartu favorit sayanggg ♡</span>
+            <button type="button" id="btn-close-favs" class="text-link">tutup</button>
+          </div>
+          <div id="fav-list" class="fav-list"></div>
+        </div>
+      </section>
+
+      <!-- section 4: mini-games -->
+      <section id="sec-game" class="card section-card">
+        <div class="section-head">
+          <span class="mini-tag">04 · main santai</span>
+          <h2>alihin fokus bentar yuk sayanggg</h2>
+          <p class="section-desc">pilih game ringan sambil rebahan biar rasa pegellnya lupa sebentarr</p>
+        </div>
+
+        <div class="segmented-tabs" role="tablist" aria-label="pilihan mini game">
+          <button type="button" class="game-tab is-active" data-tab="bubble" role="tab" aria-selected="true">pencet gelembung</button>
+          <button type="button" class="game-tab" data-tab="quiz" role="tab" aria-selected="false">kuis kakiku</button>
+        </div>
+
+        <!-- game 1: bubble pop -->
+        <div id="panel-bubble" class="game-panel" role="tabpanel">
+          <div class="bubble-hud">
+            <div class="hud-pill">pecah: <strong id="bubble-pop-count">0</strong></div>
+            <div class="hud-pill">streak: <strong id="bubble-streak">0</strong></div>
+            <button type="button" id="btn-bubble-refill" class="btn-mini">isi ulang</button>
+          </div>
+          <div id="bubble-stage" class="bubble-stage" aria-label="area pecahkan gelembung warna pastel"></div>
+          <p id="bubble-msg" class="game-note">pencet gelembungnya satu-satu yaa, tiap pecah ada pujian kecil buat sayanggg ♡</p>
+        </div>
+
+        <!-- game 2: quiz -->
+        <div id="panel-quiz" class="game-panel hidden" role="tabpanel">
+          <div id="quiz-dots" class="quiz-dots" aria-hidden="true"></div>
+          <div id="quiz-body" class="quiz-body"></div>
+          <div id="quiz-result" class="quiz-result hidden">
+            <div class="result-crown" aria-hidden="true">👑</div>
+            <span id="quiz-badge" class="rarity-pill">juara umum</span>
+            <h3 id="quiz-result-title" class="result-title"></h3>
+            <p id="quiz-result-desc" class="result-desc"></p>
+            <button type="button" id="btn-quiz-restart" class="btn btn-soft btn-sm">main kuis lagi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- section 5: claimable massage voucher -->
+      <section id="sec-voucher" class="card section-card">
+        <div class="section-head">
+          <span class="mini-tag">05 · hadiah spesial</span>
+          <h2>voucher pijat resmi buat sayanggg</h2>
+          <p class="section-desc">atur sesuka hati terus klaim yaa, nanti bisa disimpen jadi gambar atau kirim ke akuu</p>
+        </div>
+
+        <div id="voucher-ticket" class="voucher-ticket">
+          <!-- cute tiny bow sticker -->
+          <div class="voucher-bow" aria-hidden="true">
+            <svg viewBox="0 0 64 28" width="58" height="26">
+              <ellipse cx="20" cy="14" rx="14" ry="9" fill="#f79aba" stroke="#b9567b" stroke-width="2.2" transform="rotate(-12 20 14)" />
+              <ellipse cx="44" cy="14" rx="14" ry="9" fill="#f79aba" stroke="#b9567b" stroke-width="2.2" transform="rotate(12 44 14)" />
+              <circle cx="32" cy="14" r="6" fill="#ffe1ec" stroke="#b9567b" stroke-width="2.2" />
+            </svg>
+          </div>
+
+          <div class="ticket-top">
+            <div>
+              <span class="ticket-eyebrow">tiket manja · berlaku selamanya</span>
+              <h3 class="ticket-title">gratis pijat kaki</h3>
+            </div>
+            <span id="voucher-code" class="code-pill">pjt-syg-0000</span>
+          </div>
+
+          <div class="ticket-divider" aria-hidden="true"></div>
+
+          <div class="ticket-details">
+            <div class="detail-row">
+              <span class="d-key">buat</span>
+              <span class="d-val">sayanggg tersayang ♡</span>
+            </div>
+            <div class="detail-row">
+              <span class="d-key">area</span>
+              <span class="d-val" id="voucher-summary-area">semua bagian</span>
+            </div>
+            <div class="detail-row">
+              <span class="d-key">durasi</span>
+              <span class="d-val" id="voucher-summary-duration">30 menit</span>
+            </div>
+            <div class="detail-row">
+              <span class="d-key">bonus</span>
+              <span class="d-val" id="voucher-summary-bonuses">minuman hangat, puk-puk kepala</span>
+            </div>
+            <div class="detail-row" id="voucher-note-row">
+              <span class="d-key">catatan</span>
+              <span class="d-val" id="voucher-summary-note">pijat pelan-pelan yaa sayanggg</span>
+            </div>
+          </div>
+
+          <div class="ticket-footer">
+            <span id="voucher-date" class="ticket-date">siap diklaim kapan ajaa</span>
+            <span class="ticket-sign">ttd. pacarmu</span>
+          </div>
+
+          <!-- stamp shown when claimed -->
+          <div id="voucher-stamp" class="voucher-stamp" aria-hidden="true">
+            <span>udah diklaim</span>
+            <span>♡ resmi ♡</span>
+          </div>
+        </div>
+
+        <!-- customization controls -->
+        <div id="voucher-controls" class="voucher-controls">
+          <div class="control-group">
+            <span class="sub-label">pilih area pijat:</span>
+            <div class="chip-wrap">
+              <button type="button" class="chip v-area-chip is-active" data-area="semua bagian">semua bagian</button>
+              <button type="button" class="chip v-area-chip" data-area="telapak">telapak</button>
+              <button type="button" class="chip v-area-chip" data-area="tumit">tumit</button>
+              <button type="button" class="chip v-area-chip" data-area="betis">betis</button>
+              <button type="button" class="chip v-area-chip" data-area="jari-jari">jari-jari</button>
+              <button type="button" class="chip v-area-chip" data-area="pergelangan">pergelangan</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="sub-label">pilih durasi:</span>
+            <div class="chip-wrap">
+              <button type="button" class="chip v-dur-chip" data-dur="15 menit">15 menit</button>
+              <button type="button" class="chip v-dur-chip is-active" data-dur="30 menit">30 menit</button>
+              <button type="button" class="chip v-dur-chip" data-dur="sepuasnya">sepuasnya</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="sub-label">bonus tambahan (boleh lebih dari satu):</span>
+            <div class="chip-wrap">
+              <button type="button" class="chip v-bonus-chip is-active" data-bonus="minuman hangat">minuman hangat</button>
+              <button type="button" class="chip v-bonus-chip is-active" data-bonus="puk-puk kepala">puk-puk kepala</button>
+              <button type="button" class="chip v-bonus-chip" data-bonus="nonton bareng">nonton bareng</button>
+              <button type="button" class="chip v-bonus-chip" data-bonus="snack fav">snack fav</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="voucher-note-input" class="sub-label">catatan kecil buat aku:</label>
+            <input type="text" id="voucher-note-input" class="cute-input" maxlength="80" placeholder="misal: sekalian beliin susu stroberi yaa" autocomplete="off" />
+          </div>
+
+          <button type="button" id="btn-claim-voucher" class="btn btn-primary btn-full btn-lg">
+            klaim voucher pijat sekarang ♡
+          </button>
+        </div>
+
+        <!-- actions after claimed -->
+        <div id="voucher-claimed-actions" class="claimed-actions hidden">
+          <button type="button" id="btn-save-voucher" class="btn btn-primary btn-full">simpan gambar voucher</button>
+          <button type="button" id="btn-copy-voucher" class="btn btn-soft btn-full">salin pesan buat kirim ke aku</button>
+          <button type="button" id="btn-reset-voucher" class="text-link center-link">ubah isi voucher lagi</button>
+        </div>
+      </section>
+
+      <!-- cozy closing footer card -->
+      <footer class="card footer-card">
+        <p class="footer-note">
+          makasih udah kuat & keren banget hari ini yaa sayanggg. kalau capek, bilang aja. kaki boleh pegell, tapi jangan pernah merasa sendirian yaa ♡
+        </p>
+        <p class="footer-sign">dibikin penuh sayanggg · khusus buat kamu</p>
+
+        <button type="button" id="btn-send-hug" class="btn btn-soft">
+          kirim peluk balik ♡ (<span id="hug-count">0</span>)
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
