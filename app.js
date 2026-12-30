@@ -1,32 +1,24 @@
 /* ============================================
-   klinik kaki sayanggg — interactive engine
-   strictly lowercase, soft cozy audio, mobile-first
+   yeyyy kakinya udaa baikann — interactive engine
+   strictly lowercase, soft pinky cozy audio, whatsapp envelope
    ============================================ */
 
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'klinik_sayanggg_v1';
+  const STORAGE_KEY = 'happy_steps_sayanggg_v2';
+  const WA_NUMBER = '6289665433636'; // 089665433636 -> international format
 
   const defaultState = {
     theme: 'day',
     sound: true,
-    pegel: 5,
-    checklist: { air: false, bantal: false, kaos: false, senyum: false },
-    checkedZones: [],
-    favIds: [],
-    openedCount: 0,
-    bubblePops: 0,
-    hugCount: 0,
-    voucher: {
-      area: 'semua bagian',
-      duration: '30 menit',
-      bonuses: ['minuman hangat', 'puk-puk kepala'],
-      note: '',
-      claimed: false,
-      code: '',
-      claimedAt: '',
-    },
+    mood: null,
+    pact: { air: false, istirahat: false, bilang: false },
+    scratchRevealedCount: 0,
+    wheelPick: '',
+    catchBest: 0,
+    draftLetter: '',
+    includeWheel: true,
   };
 
   function loadState() {
@@ -37,15 +29,14 @@
       return {
         ...structuredClone(defaultState),
         ...parsed,
-        checklist: { ...defaultState.checklist, ...(parsed.checklist || {}) },
-        voucher: { ...defaultState.voucher, ...(parsed.voucher || {}) },
+        pact: { ...defaultState.pact, ...(parsed.pact || {}) },
       };
     } catch {
       return structuredClone(defaultState);
     }
   }
 
-  let state = loadState();
+  const state = loadState();
 
   function saveState() {
     try {
@@ -53,15 +44,6 @@
     } catch {
       // storage full / private mode — safe to ignore
     }
-  }
-
-  function makeVoucherCode() {
-    const num = Math.floor(1000 + Math.random() * 9000);
-    return `pjt-syg-${num}`;
-  }
-
-  if (!state.voucher.code) {
-    state.voucher.code = makeVoucherCode();
   }
 
   // ---------- cozy web audio synth ----------
@@ -88,7 +70,7 @@
     const gain = ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
-    osc.frequency.exponentialRampToValueAtTime(freq * 1.04, now + duration);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.03, now + duration);
     gain.gain.setValueAtTime(0.0001, now);
     gain.gain.linearRampToValueAtTime(volume, now + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
@@ -99,29 +81,27 @@
   }
 
   function sfxTap() {
-    playTone(587.33, 0.09, 'sine', 0.06);
+    playTone(587.33, 0.08, 'sine', 0.06);
   }
 
   function sfxCheck() {
     playTone(523.25, 0.1, 'sine', 0.07, 0);
-    playTone(659.25, 0.14, 'sine', 0.07, 0.06);
+    playTone(659.25, 0.13, 'sine', 0.07, 0.06);
   }
 
-  function sfxFlip() {
-    playTone(440, 0.08, 'triangle', 0.06, 0);
-    playTone(554.37, 0.1, 'triangle', 0.05, 0.05);
-  }
-
-  function sfxBubble(combo = 0) {
-    const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
-    const f = scale[combo % scale.length];
-    playTone(f, 0.11, 'sine', 0.08, 0);
-    playTone(f * 1.5, 0.07, 'sine', 0.03, 0.02);
+  function sfxTick() {
+    playTone(880, 0.035, 'triangle', 0.035);
   }
 
   function sfxSparkle() {
-    const notes = [523.25, 659.25, 783.99, 1046.5];
-    notes.forEach((n, i) => playTone(n, 0.18, 'sine', 0.075, i * 0.065));
+    [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+      playTone(n, 0.17, 'sine', 0.075, i * 0.06);
+    });
+  }
+
+  function sfxOops() {
+    playTone(330, 0.1, 'triangle', 0.06, 0);
+    playTone(261.63, 0.14, 'triangle', 0.06, 0.07);
   }
 
   function buzz(ms = 12) {
@@ -132,7 +112,7 @@
   let toastTimer = null;
   const toastEl = document.getElementById('toast');
 
-  function showToast(msg, duration = 2400) {
+  function showToast(msg, duration = 2500) {
     toastEl.textContent = msg.toLowerCase();
     toastEl.classList.add('is-visible');
     clearTimeout(toastTimer);
@@ -141,26 +121,26 @@
     }, duration);
   }
 
-  // ---------- fx: confetti & rising hearts ----------
+  // ---------- fx: confetti & floating hearts ----------
   const confettiCanvas = document.getElementById('confetti-canvas');
   const cctx = confettiCanvas.getContext('2d');
   let particles = [];
-  let animFrameId = null;
+  let confettiAnim = null;
 
-  function resizeCanvas() {
+  function resizeConfetti() {
     confettiCanvas.width = window.innerWidth;
     confettiCanvas.height = window.innerHeight;
   }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
+  resizeConfetti();
+  window.addEventListener('resize', resizeConfetti);
 
-  function launchConfetti(count = 44) {
+  function launchConfetti(count = 46) {
     const colors = ['#f26c9c', '#ff9ec2', '#ffd1e1', '#ffe59e', '#c9f2e1', '#dfd0ff', '#ffbca6'];
     const cx = window.innerWidth / 2;
-    const cy = window.innerHeight * 0.42;
+    const cy = window.innerHeight * 0.38;
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 3 + Math.random() * 6.5;
+      const speed = 3 + Math.random() * 6.8;
       particles.push({
         x: cx + (Math.random() - 0.5) * 60,
         y: cy + (Math.random() - 0.5) * 40,
@@ -169,12 +149,12 @@
         size: 5 + Math.random() * 6,
         color: colors[i % colors.length],
         rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.25,
+        vrot: (Math.random() - 0.5) * 0.24,
         life: 1,
         shape: i % 3 === 0 ? 'heart' : i % 2 === 0 ? 'circle' : 'pill',
       });
     }
-    if (!animFrameId) tickConfetti();
+    if (!confettiAnim) tickConfetti();
   }
 
   function tickConfetti() {
@@ -211,9 +191,9 @@
       cctx.restore();
     }
     if (particles.length > 0) {
-      animFrameId = requestAnimationFrame(tickConfetti);
+      confettiAnim = requestAnimationFrame(tickConfetti);
     } else {
-      animFrameId = null;
+      confettiAnim = null;
       cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
     }
   }
@@ -236,7 +216,7 @@
     }
   }
 
-  // ---------- theme & sound toggles ----------
+  // ---------- theme & sound ----------
   const btnSound = document.getElementById('btn-sound');
   const soundOn = document.getElementById('sound-icon-on');
   const soundOff = document.getElementById('sound-icon-off');
@@ -276,204 +256,115 @@
       sfxCheck();
       showToast('suara lucunya udah nyala yaa ♪');
     } else {
-      showToast('suara dimatiin biar tenang buat bobok');
+      showToast('suara dimatiin biar tenang');
     }
   });
 
   applyTheme();
   applySound();
 
-  // ---------- active quick-nav highlight ----------
+  // ---------- hero celebration ----------
+  const btnCelebrate = document.getElementById('btn-celebrate');
+  btnCelebrate.addEventListener('click', () => {
+    sfxSparkle();
+    buzz(22);
+    launchConfetti(60);
+    spawnHeartShower(18);
+    showToast('yeayyy selamat sembuh yaa sayanggg!! ♡', 2800);
+  });
+
+  // ---------- sticky quick nav observer ----------
   const navPills = Array.from(document.querySelectorAll('.nav-pill'));
   const observedSections = navPills.map((p) => document.getElementById(p.dataset.nav)).filter(Boolean);
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
+        const top = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) {
+        if (top) {
           navPills.forEach((pill) => {
-            pill.classList.toggle('is-active', pill.dataset.nav === visible.target.id);
+            pill.classList.toggle('is-active', pill.dataset.nav === top.target.id);
           });
         }
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-24% 0px -54% 0px', threshold: [0.1, 0.35, 0.6] }
     );
     observedSections.forEach((sec) => observer.observe(sec));
   }
 
-  // ---------- section 1: pegel slider & checklist ----------
-  const pegelSlider = document.getElementById('pegel-slider');
-  const pegelValue = document.getElementById('pegel-value');
-  const pegelTitle = document.getElementById('pegel-title');
-  const pegelMsg = document.getElementById('pegel-msg');
-  const btnEmergency = document.getElementById('btn-emergency-hug');
-  const moodFace = document.getElementById('mood-face-svg');
+  // ---------- section 1: mood check & pinky promise ----------
+  const MOOD_REPLIES = {
+    seger: 'mantappp bangettt sayanggg!! seneng dengernya udah enteng lagii. tapi jangan langsung maraton keliling kompleks yaa hehee ♡',
+    dikit: 'yeayy udah 90% tuh bagus bangettt! dikit lagi beres total, sekarang kamuu santai aja sambil minum yang hangat yaa',
+    manja: 'boleh bangettt dongg! mau udah sembuh atau belum, kamuu selalu dapet jatah manja ekstra di sinii sayanggg 🧸',
+    puji: 'nihh buat kamuu: kamuu hebat banget udah sabar ngelewatin pegellnya, & langkah kamuu tetep yang paling manis seduniaa 🎀',
+  };
 
-  const faceBrowL = document.getElementById('face-brow-l');
-  const faceBrowR = document.getElementById('face-brow-r');
-  const faceMouth = document.getElementById('face-mouth');
-  const faceTearL = document.getElementById('face-tear-l');
-  const faceTearR = document.getElementById('face-tear-r');
-  const faceSweat = document.getElementById('face-sweat');
-  const faceSparkleL = document.getElementById('face-sparkle-l');
-  const faceSparkleR = document.getElementById('face-sparkle-r');
+  const moodCards = Array.from(document.querySelectorAll('.mood-card'));
+  const moodReplyBox = document.getElementById('mood-reply-box');
+  const moodReplyText = document.getElementById('mood-reply-text');
 
-  function getPegelInfo(val) {
-    if (val <= 2) {
-      return {
-        title: 'yeayy udah ringan banget',
-        msg: 'alhamdulillah udah enakann yaa sayanggg! tetap minum air & jangan terlalu capek berdiri lama dulu yaa ♡',
-        browL: 'M29 40q7-6 14-1',
-        browR: 'M67 39q7-5 14 1',
-        mouth: 'M40 70q15 14 30 0',
-        sparkle: true,
-        sweat: false,
-        tear: false,
-        emergency: false,
-      };
-    }
-    if (val <= 4) {
-      return {
-        title: 'pegell tipis-tipis',
-        msg: 'masih ringan sih, tapi jangan dianggurin yaa. ayo selonjoran sambil ganjel bantal empuk bentarr',
-        browL: 'M29 41q7-4 14 0',
-        browR: 'M67 41q7-4 14 0',
-        mouth: 'M43 72q12 8 24 0',
-        sparkle: true,
-        sweat: false,
-        tear: false,
-        emergency: false,
-      };
-    }
-    if (val <= 6) {
-      return {
-        title: 'lumayan berat yaa',
-        msg: 'aduhh mulai berasa pegell banget yaa, sini deh dipijitin pelan-pelan sambil ditemenin ngobrol ♡',
-        browL: 'M29 43q7-1 14-3',
-        browR: 'M67 40q7 2 14 3',
-        mouth: 'M44 74q11-1 22 0',
-        sparkle: false,
-        sweat: false,
-        tear: false,
-        emergency: false,
-      };
-    }
-    if (val <= 8) {
-      return {
-        title: 'aduhh cakittt nihhh',
-        msg: 'ya ampun sayanggg pasti capek banget hari ini yaa. sini rebahan dulu, aku siapin kompres hangat & peluk paling erattt',
-        browL: 'M29 46q7-2 14-7',
-        browR: 'M67 39q7 5 14 7',
-        mouth: 'M43 77q12-9 24 0',
-        sparkle: false,
-        sweat: true,
-        tear: false,
-        emergency: true,
-      };
-    }
-    return {
-      title: 'darurat cakittt max!!',
-      msg: 'astagaaa ini mah darurat level maksimal!! wajib langsung dikompres hangat + pijat ekstra lama + disuapin cemilan fav sayanggg!!',
-      browL: 'M29 48q7-3 14-9',
-      browR: 'M67 39q7 6 14 9',
-      mouth: 'M42 79q13-13 26 0',
-      sparkle: false,
-      sweat: true,
-      tear: true,
-      emergency: true,
-    };
-  }
-
-  function renderPegel(val, animate = false) {
-    const num = Number(val);
-    const pct = ((num - 1) / 9) * 100;
-    pegelSlider.value = String(num);
-    pegelSlider.style.background = `linear-gradient(90deg, var(--pink-primary) 0%, var(--pink-primary) ${pct}%, var(--border) ${pct}%, var(--border) 100%)`;
-    pegelValue.textContent = `level ${num} / 10`;
-
-    const info = getPegelInfo(num);
-    pegelTitle.textContent = info.title;
-    pegelMsg.textContent = info.msg;
-    faceBrowL.setAttribute('d', info.browL);
-    faceBrowR.setAttribute('d', info.browR);
-    faceMouth.setAttribute('d', info.mouth);
-    faceSparkleL.classList.toggle('hidden', !info.sparkle);
-    faceSparkleR.classList.toggle('hidden', !info.sparkle);
-    faceSweat.classList.toggle('hidden', !info.sweat);
-    faceTearL.classList.toggle('hidden', !info.tear);
-    faceTearR.classList.toggle('hidden', !info.tear);
-    btnEmergency.classList.toggle('hidden', !info.emergency);
-
-    if (animate) {
-      moodFace.classList.remove('pop');
-      void moodFace.offsetWidth;
-      moodFace.classList.add('pop');
-      setTimeout(() => moodFace.classList.remove('pop'), 220);
+  function renderMood() {
+    moodCards.forEach((c) => c.classList.toggle('is-active', c.dataset.mood === state.mood));
+    if (state.mood && MOOD_REPLIES[state.mood]) {
+      moodReplyText.textContent = MOOD_REPLIES[state.mood];
     }
   }
 
-  pegelSlider.addEventListener('input', (e) => {
-    const v = Number(e.target.value);
-    state.pegel = v;
-    renderPegel(v, true);
-    saveState();
+  moodCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      state.mood = card.dataset.mood;
+      renderMood();
+      saveState();
+      moodReplyBox.classList.remove('pop');
+      void moodReplyBox.offsetWidth;
+      moodReplyBox.classList.add('pop');
+      sfxCheck();
+      buzz(12);
+      if (state.mood === 'seger') launchConfetti(28);
+      if (state.mood === 'puji') spawnHeartShower(10);
+    });
   });
 
-  pegelSlider.addEventListener('change', () => {
-    sfxTap();
-    buzz(10);
-  });
+  renderMood();
 
-  btnEmergency.addEventListener('click', () => {
-    state.hugCount += 1;
-    updateHugCount();
-    saveState();
-    sfxSparkle();
-    buzz(22);
-    spawnHeartShower(20);
-    showToast('peluk hangat darurat udah meluncur buat sayanggg ♡', 3000);
-  });
+  const pactButtons = Array.from(document.querySelectorAll('.pact-pill'));
+  const pactStatus = document.getElementById('pact-status');
+  const pactFill = document.getElementById('pact-fill');
+  const pactBadge = document.getElementById('pact-badge');
 
-  renderPegel(state.pegel);
-
-  // checklist
-  const checkButtons = Array.from(document.querySelectorAll('.check-pill'));
-  const checklistFill = document.getElementById('checklist-fill');
-  const checklistStatus = document.getElementById('checklist-status');
-
-  function renderChecklist() {
+  function renderPact() {
     let done = 0;
-    checkButtons.forEach((btn) => {
-      const key = btn.dataset.check;
-      const checked = Boolean(state.checklist[key]);
+    pactButtons.forEach((btn) => {
+      const k = btn.dataset.pact;
+      const checked = Boolean(state.pact[k]);
       btn.classList.toggle('is-done', checked);
       btn.setAttribute('aria-pressed', String(checked));
       if (checked) done++;
     });
-    checklistStatus.textContent = `${done}/4`;
-    checklistFill.style.width = `${(done / 4) * 100}%`;
+    pactStatus.textContent = `${done}/3`;
+    pactFill.style.width = `${(done / 3) * 100}%`;
+    pactBadge.classList.toggle('hidden', done < 3);
   }
 
-  checkButtons.forEach((btn) => {
+  pactButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.check;
-      const next = !state.checklist[key];
-      state.checklist[key] = next;
-      renderChecklist();
+      const k = btn.dataset.pact;
+      const next = !state.pact[k];
+      state.pact[k] = next;
+      renderPact();
       saveState();
       buzz(12);
       if (next) {
-        const count = Object.values(state.checklist).filter(Boolean).length;
-        if (count === 4) {
+        const done = Object.values(state.pact).filter(Boolean).length;
+        if (done === 3) {
           sfxSparkle();
-          launchConfetti(48);
-          showToast('pintar banget sayanggg!! semua udah dilakuin ♡', 3000);
+          launchConfetti(42);
+          showToast('sahh!! pinky promise dikunci buat kamuu ♡', 2800);
         } else {
           sfxCheck();
-          showToast('bagus sayanggg, lanjut pelan-pelan yaa ♡');
         }
       } else {
         sfxTap();
@@ -481,396 +372,199 @@
     });
   });
 
-  renderChecklist();
+  renderPact();
 
-  // ---------- section 2: interactive foot clinic ----------
-  const ZONES = {
-    betis: {
-      name: 'betis',
-      areaValue: 'betis',
-      x: 124,
-      y: 78,
-      rot: -14,
-      funny: [
-        'betisnya tegang karena kebanyakan berlari-lari di pikiranku seharian penuhh',
-        'ini gejala "kelebihan semangat jadi cewek paling manis sejagat raya"',
-        'dideteksi ada energi capek nempel gara-gara kurang peluk dari pacarnya',
-      ],
-      tip: 'coba lurusin kaki sambil ganjel bantal di bawah betis, terus tarik jari kaki pelan ke arah badan selama 15 detik yaa.',
-      rx: ['pijat betis ke arah atas', 'kompres hangat 10 menit', 'peluk ekstra'],
-    },
-    pergelangan: {
-      name: 'pergelangan',
-      areaValue: 'pergelangan',
-      x: 130,
-      y: 144,
-      rot: 10,
-      funny: [
-        'pergelangannya agak capek nahan keseimbangan hati biar nggak jatuh cinta makin dalam',
-        'hasil scan: sendinya kangen diputerin pelan-pelan sambil ditemenin cerita receh',
-        'kemungkinan besar efek kelamaan jalan-jalan di mall dalam mimpi semalem',
-      ],
-      tip: 'puter pergelangan kaki pelan-pelan 8 kali ke kanan dan 8 kali ke kiri sambil duduk santai biar lebih rileks.',
-      rx: ['elusan lembut', 'istirahat tanpa buru-buru', 'minuman hangat'],
-    },
-    tumit: {
-      name: 'tumit',
-      areaValue: 'tumit',
-      x: 96,
-      y: 191,
-      rot: -24,
-      funny: [
-        'tumitnya protes karena tiap hari kerja keras nemenin bidadari melangkah',
-        'diagnosis: kebanyakan nahan beban "terlalu gemess buat jadi manusia biasa"',
-        'terdeteksi tumit butuh perhatian vip + bantal paling empuk di rumah',
-      ],
-      tip: 'coba pijat memutar lembut area tumit atau gelindingin botol air hangat kecil di bawah telapak yaa.',
-      rx: ['rendam air hangat', 'alas empuk', '1x pijat manja'],
-    },
-    telapak: {
-      name: 'telapak kaki',
-      areaValue: 'telapak',
-      x: 182,
-      y: 192,
-      rot: -10,
-      funny: [
-        'telapak kakinya kecapekan gara-gara setiap langkahnya selalu ninggalin jejak cantik',
-        'positif sindrom "kelamaan berdiri & butuh segera duduk sambil disayanggg"',
-        'alarm dokter bunyi: telapak ini resmi minta dipijat pake jempol paling sabar!',
-      ],
-      tip: 'tarik napas pelan, terus tekan-tekan lembut bagian tengah telapak sambil rendam air hangat sebentar.',
-      rx: ['pijat telapak 15 menit', 'kaos kaki lembut', 'cemilan fav'],
-    },
-    jari: {
-      name: 'jari-jari kaki',
-      areaValue: 'jari-jari',
-      x: 262,
-      y: 191,
-      rot: 18,
-      funny: [
-        'jari-jarinya pegell gara-gara sering melangkah masuk ke hati aku tanpa permisi',
-        'diagnosis resmi: jari kaki paling imut tapi juga paling gampang capek!',
-        'butuh segera diangetin biar nggak kedinginan dan nggak cemberut lagii',
-      ],
-      tip: 'coba mekarin & tekuk jari-jari kaki pelan-pelan beberapa kali biar otot kecilnya lebih lega.',
-      rx: ['urut lembut tiap jari', 'selimut hangat', 'ciuman jauh'],
-    },
-  };
-
-  let activeZoneKey = null;
-  const diagIdxMap = {};
-
-  const footZones = Array.from(document.querySelectorAll('.foot-zone'));
-  const zoneChips = Array.from(document.querySelectorAll('.zone-chip'));
-  const footBandaid = document.getElementById('foot-bandaid');
-  const checkedProgress = document.getElementById('checked-progress');
-  const diagEmpty = document.getElementById('diag-empty');
-  const diagContent = document.getElementById('diag-content');
-  const diagZoneName = document.getElementById('diag-zone-name');
-  const diagCode = document.getElementById('diag-code');
-  const diagFunny = document.getElementById('diag-funny');
-  const diagTip = document.getElementById('diag-tip');
-  const diagRxList = document.getElementById('diag-rx-list');
-  const btnDiagReroll = document.getElementById('btn-diag-reroll');
-  const btnDiagClaim = document.getElementById('btn-diag-claim');
-
-  function updateZoneUI() {
-    footZones.forEach((el) => {
-      const k = el.dataset.zone;
-      el.classList.toggle('is-active', k === activeZoneKey);
-      el.classList.toggle('is-checked', state.checkedZones.includes(k));
-    });
-    zoneChips.forEach((el) => {
-      el.classList.toggle('is-active', el.dataset.zone === activeZoneKey);
-    });
-    checkedProgress.textContent = `${state.checkedZones.length}/5 dicek`;
-  }
-
-  function selectZone(key, reroll = false) {
-    const data = ZONES[key];
-    if (!data) return;
-    activeZoneKey = key;
-
-    if (!state.checkedZones.includes(key)) {
-      state.checkedZones.push(key);
-      saveState();
-    }
-
-    // slide band-aid onto selected spot
-    footBandaid.classList.remove('hidden');
-    footBandaid.setAttribute('transform', `translate(${data.x} ${data.y - 16}) rotate(${data.rot})`);
-
-    // pick funny diagnosis line
-    const prevIdx = diagIdxMap[key] ?? -1;
-    let nextIdx = reroll ? (prevIdx + 1) % data.funny.length : (prevIdx === -1 ? 0 : prevIdx);
-    diagIdxMap[key] = nextIdx;
-
-    diagEmpty.classList.add('hidden');
-    diagContent.classList.remove('hidden');
-    diagZoneName.textContent = data.name;
-    diagCode.textContent = `syg-00${state.checkedZones.indexOf(key) + 1}`;
-    diagFunny.textContent = data.funny[nextIdx];
-    diagTip.textContent = data.tip;
-    diagRxList.innerHTML = '';
-    data.rx.forEach((item) => {
-      const pill = document.createElement('span');
-      pill.className = 'rx-pill';
-      pill.textContent = item;
-      diagRxList.appendChild(pill);
-    });
-
-    updateZoneUI();
-    sfxCheck();
-    buzz(14);
-  }
-
-  footZones.forEach((el) => {
-    el.addEventListener('click', () => selectZone(el.dataset.zone));
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        selectZone(el.dataset.zone);
-      }
-    });
-  });
-
-  zoneChips.forEach((chip) => {
-    chip.addEventListener('click', () => selectZone(chip.dataset.zone));
-  });
-
-  btnDiagReroll.addEventListener('click', () => {
-    if (activeZoneKey) {
-      selectZone(activeZoneKey, true);
-      showToast('nahh ini versi diagnosis lain yaa hehee');
-    }
-  });
-
-  btnDiagClaim.addEventListener('click', () => {
-    if (!activeZoneKey) return;
-    const areaVal = ZONES[activeZoneKey].areaValue;
-    if (state.voucher.claimed) {
-      showToast('voucher udah diklaim nihh, tinggal simpen atau ubah dulu yaa');
-    } else {
-      state.voucher.area = areaVal;
-      renderVoucher();
-      saveState();
-      showToast(`area "${areaVal}" udah dipilih otomatis di voucher ♡`);
-    }
-    document.getElementById('sec-voucher').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    sfxSparkle();
-  });
-
-  updateZoneUI();
-
-  // ---------- section 3: gacha funfact & gombalan ----------
-  const GACHA_CARDS = [
-    // funfact kaki
-    { id: 'f1', cat: 'funfact', label: 'funfact kaki', rarity: 'biasa', emoji: '🦴', text: 'seperempat dari seluruh tulang tubuh manusia ada di dua kaki kita, totalnya sekitar 52 tulang.', sub: 'pantes aja ya kakinya berharga banget!' },
-    { id: 'f2', cat: 'funfact', label: 'funfact kaki', rarity: 'langka', emoji: '🛁', text: 'merendam kaki di air hangat 10 menit sebelum tidur bisa bikin badan rileks & tidur lebih nyenyak.', sub: 'nanti cobain yaa sayanggg biar boboknya pules' },
-    { id: 'f3', cat: 'funfact', label: 'funfact kaki', rarity: 'biasa', emoji: '🦵', text: 'angkat kaki sedikit lebih tinggi dari posisi badan pake bantal bantu melancarkan aliran darah.', sub: 'solusi paling gampang pas lagi pegell banget!' },
-    { id: 'f4', cat: 'funfact', label: 'funfact kaki', rarity: 'langka', emoji: '🐾', text: 'telapak kaki punya ribuan ujung saraf sensitif, makanya dipijat pelan rasanya langsung bikin tenang.', sub: 'kode keras buat cepet diklaim vouchernya hehee' },
-    { id: 'f5', cat: 'funfact', label: 'funfact kaki', rarity: 'super gemess', emoji: '🧦', text: 'ukuran kaki bisa sedikit membesar di sore atau malam hari setelah seharian jalan & berdiri.', sub: 'wajar banget kalau malem rasanya penuh & pegell' },
-    { id: 'f6', cat: 'funfact', label: 'funfact kaki', rarity: 'biasa', emoji: '🐧', text: 'penguin nggak pernah kedinginan kakinya di es karena pembuluh darah kakinya punya sistem penghangat alami.', sub: 'kalau kaki sayanggg dingin, penghangatnya aku aja yaa' },
-    { id: 'f7', cat: 'funfact', label: 'funfact kaki', rarity: 'langka', emoji: '🦶', text: 'rata-rata kaki manusia menempuh ribuan langkah tiap hari tanpa pernah minta libur.', sub: 'jadi hari ini kakimu berhak dapet liburan panjang!' },
-    { id: 'f8', cat: 'funfact', label: 'funfact kaki', rarity: 'super gemess', emoji: '🐰', text: 'kucing & kelinci sering njilatin atau ngerapihin kaki sebelum bobok buat bikin diri mereka tenang.', sub: 'manusia cukup rebahan & ditemenin orang kesayangan' },
-    { id: 'f9', cat: 'funfact', label: 'funfact kaki', rarity: 'rahasia banget', emoji: '👣', text: 'jarak dari pergelangan tangan ke siku biasanya mirip banget sama panjang telapak kaki kamu.', sub: 'jangan diukur sekarang, rebahan aja dulu yaa!' },
-    // receh lucu
-    { id: 'r1', cat: 'receh', label: 'receh lucu', rarity: 'biasa', emoji: '😂', text: 'kenapa kaki nggak pernah diajak main petak umpet? soalnya dia selalu ketahuan jejaknya.', sub: 'maaf receh banget, yang penting sayanggg senyum dikit' },
-    { id: 'r2', cat: 'receh', label: 'receh lucu', rarity: 'langka', emoji: '👟', text: 'sepatu apa yang paling sopan? sepatu yang selalu dilepas dulu sebelum masuk ke hati.', sub: 'tapi kalau kamu sih langsung masuk aja gak papa' },
-    { id: 'r3', cat: 'receh', label: 'receh lucu', rarity: 'biasa', emoji: '🧦', text: 'misteri terbesar dunia bukan segitiga bermuda, tapi ke mana perginya satu kaos kaki di mesin cuci.', sub: 'semoga yang hilang nggak bikin kakimu kedinginan yaa' },
-    { id: 'r4', cat: 'receh', label: 'receh lucu', rarity: 'super gemess', emoji: '🪿', text: 'kaki pegell + kasur empuk + selimut hangat itu trio terbaik yang bisa ngalahin segala drama hari ini.', sub: 'tambahin satu pacar yang siap mijitin = sempurna!' },
-    { id: 'r5', cat: 'receh', label: 'receh lucu', rarity: 'langka', emoji: '🍦', text: 'katanya kaki pegell nggak boleh terlalu dipikirin, lebih baik dipikirin mau jajan apa besok.', sub: 'oke fix besok jajan yang manis-manis yaa!' },
-    { id: 'r6', cat: 'receh', label: 'receh lucu', rarity: 'biasa', emoji: '🐌', text: 'hari ini mode jalannya dikurangin jadi mode siput imut dulu yaa, nggak usah ngebut-ngebut.', sub: 'pelan tapi manis itu yang paling gemess!' },
-    { id: 'r7', cat: 'receh', label: 'receh lucu', rarity: 'super gemess', emoji: '🧸', text: 'berita terkini: sepasang kaki dilaporkan kelelahan akibat membawa pemiliknya yang terlalu menggemaskan.', sub: 'komisi perlindungan kaki menetapkan wajib rebahan!' },
-    // gombal dikit
-    { id: 'g1', cat: 'gombal', label: 'gombal dikit', rarity: 'super gemess', emoji: '💗', text: 'kalau kakimu capek melangkah hari ini, sini istirahat di tempat yang selalu nerima kamu apa adanya.', sub: 'hint: tempat itu ada di samping akuu ♡' },
-    { id: 'g2', cat: 'gombal', label: 'gombal dikit', rarity: 'rahasia banget', emoji: '🍓', text: 'aku nggak jago jadi dokter beneran, tapi aku jago banget bikin kamu ngerasa disayanggg tiap hari.', sub: 'beneran ini mah, garansi seumur hidup' },
-    { id: 'g3', cat: 'gombal', label: 'gombal dikit', rarity: 'langka', emoji: '🌷', text: 'capekmu valid, pegellmu valid, dan kamu nggak harus kuat terus. boleh banget manja sekarang.', sub: 'sini manja sepuasnya sama akuu' },
-    { id: 'g4', cat: 'gombal', label: 'gombal dikit', rarity: 'super gemess', emoji: '✨', text: 'di dunia yang segini luasnya, makasih yaa karena kakimu selalu milih buat berjalan bareng aku.', sub: 'udah jangan nangis, senyum aja hehee ♡' },
-    { id: 'g5', cat: 'gombal', label: 'gombal dikit', rarity: 'rahasia banget', emoji: '💌', text: 'jujur ya, senyum kecil sayanggg pas baca ini aja udah cukup bikin hariku jadi 100 kali lebih baik.', sub: 'nah tuh keliatan kan senyumnya!' },
-    { id: 'g6', cat: 'gombal', label: 'gombal dikit', rarity: 'langka', emoji: '🎀', text: 'kalau rasa pegell bisa dipindahin, biar setengahnya pindah ke aku aja biar sayanggg cepet enteng.', sub: 'serius dikit nggak apa-apa kan yaa ♡' },
+  // ---------- section 2: finger-scratch foil surprise ----------
+  const SCRATCH_PRIZES = [
+    { tag: 'funfact bahagia', emoji: '✨', text: 'jalan santai setelah kaki pulih bisa bantu lepas hormon endorfin yang bikin mood kamuu makin cerah!', sub: 'tapi mulainya pelan-pelan dulu yaa sayanggg' },
+    { tag: 'hadiah mini', emoji: '🍓', text: 'selamat! kamuu dapet 1x traktiran jajan manis pilihan kamuu pas nanti kita ketemu!', sub: 'jangan lupa tagih yaa hehee' },
+    { tag: 'apresiasi buat kamuu', emoji: '🌷', text: 'kemarin udah kuat banget nahan pegell, hari ini giliran kamuu senyum lebar & nikmatin harinya!', sub: 'kamuu keren bangettt tau nggak' },
+    { tag: 'funfact unik', emoji: '👟', text: 'setelah otot kaki rileks, langkah manusia otomatis jadi lebih ringan & postur badan juga ikut lebih tegak.', sub: 'fix makin mempesona jalannya!' },
+    { tag: 'bonus peluk', emoji: '🧸', text: 'kupon peluk selamat sembuh: berlaku tanpa batas waktu & bisa diklaim berkali-kali!', sub: 'gratis ongkir langsung ke kamuu' },
+    { tag: 'tips anti kumat', emoji: '🧦', text: 'kalau malem kakinya mulai agak dingin, pake kaos kaki lembut bentar aja biar sirkulasi darah tetep hangat.', sub: 'biar bobok kamuu makin nyenyak' },
+    { tag: 'rahasia kecil', emoji: '💌', text: 'tau nggak, denger kabar kakinya udah baikan aja udah cukup bikin hariku langsung cerah 10x lipat.', sub: 'beneran ini mah, no tipu-tipu ♡' },
+    { tag: 'funfact seru', emoji: '🐾', text: 'peregangan ringan 2 menit tiap pagi bisa nurunin risiko kaki pegell mendadak sampai jauh lebih jarang!', sub: 'inget ya sayanggg, 2 menit ajaa' },
   ];
 
-  let currentCat = 'semua';
-  let currentCard = null;
-  let lastCardId = null;
+  const scratchCanvas = document.getElementById('scratch-canvas');
+  const sctx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+  const scratchTag = document.getElementById('scratch-reveal-tag');
+  const scratchEmoji = document.getElementById('scratch-reveal-emoji');
+  const scratchText = document.getElementById('scratch-reveal-text');
+  const scratchSub = document.getElementById('scratch-reveal-sub');
+  const scratchPctEl = document.getElementById('scratch-pct');
+  const scratchCountEl = document.getElementById('scratch-count');
+  const btnScratchAuto = document.getElementById('btn-scratch-auto');
+  const btnScratchNext = document.getElementById('btn-scratch-next');
 
-  const gachaCardEl = document.getElementById('gacha-card');
-  const gachaFilters = Array.from(document.querySelectorAll('.gacha-filter'));
-  const gachaProgress = document.getElementById('gacha-progress');
-  const gachaCatBadge = document.getElementById('gacha-cat-badge');
-  const gachaRarityBack = document.getElementById('gacha-rarity-back');
-  const gachaRarityFront = document.getElementById('gacha-rarity-front');
-  const gachaEmoji = document.getElementById('gacha-emoji');
-  const gachaText = document.getElementById('gacha-text');
-  const gachaSub = document.getElementById('gacha-sub');
-  const btnGachaDraw = document.getElementById('btn-gacha-draw');
-  const btnGachaLike = document.getElementById('btn-gacha-like');
-  const likeHeartIcon = document.getElementById('like-heart-icon');
-  const likeLabel = document.getElementById('like-label');
-  const btnGachaFavs = document.getElementById('btn-gacha-favs');
-  const btnCloseFavs = document.getElementById('btn-close-favs');
-  const favPanel = document.getElementById('fav-panel');
-  const favList = document.getElementById('fav-list');
-  const favCountEl = document.getElementById('fav-count');
+  let prizeIdx = Math.floor(Math.random() * SCRATCH_PRIZES.length);
+  let isDrawing = false;
+  let isRevealed = false;
+  let lastPt = null;
+  let checkThrottle = 0;
 
-  function getFilteredPool() {
-    return currentCat === 'semua'
-      ? GACHA_CARDS
-      : GACHA_CARDS.filter((c) => c.cat === currentCat);
+  function updateScratchCount() {
+    scratchCountEl.textContent = `${state.scratchRevealedCount} kebuka`;
   }
+  updateScratchCount();
 
-  function pickRandomCard() {
-    const pool = getFilteredPool();
-    const candidates = pool.length > 1 ? pool.filter((c) => c.id !== lastCardId) : pool;
-    const picked = candidates[Math.floor(Math.random() * candidates.length)];
-    lastCardId = picked.id;
-    return picked;
-  }
+  function drawScratchFoil() {
+    const rect = scratchCanvas.parentElement.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width));
+    const h = Math.max(204, Math.round(rect.height));
+    scratchCanvas.width = w;
+    scratchCanvas.height = h;
+    scratchCanvas.classList.remove('is-revealed');
+    isRevealed = false;
+    scratchPctEl.textContent = 'gosok: 0%';
 
-  function renderCardContent(card) {
-    currentCard = card;
-    gachaCatBadge.textContent = card.label;
-    gachaRarityBack.textContent = card.rarity;
-    gachaRarityFront.textContent = card.rarity === 'rahasia banget' ? 'kartu rahasia!' : 'mystery card';
-    gachaEmoji.textContent = card.emoji;
-    gachaText.textContent = card.text;
-    gachaSub.textContent = card.sub;
-    updateLikeButton();
-  }
+    // pastel foil gradient
+    const g = sctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#ffc4d9');
+    g.addColorStop(0.5, '#ff9fc2');
+    g.addColorStop(1, '#ffb8d2');
+    sctx.globalCompositeOperation = 'source-over';
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, w, h);
 
-  function updateLikeButton() {
-    const liked = currentCard && state.favIds.includes(currentCard.id);
-    btnGachaLike.classList.toggle('is-liked', Boolean(liked));
-    likeHeartIcon.textContent = liked ? '♥' : '♡';
-    likeLabel.textContent = liked ? 'tersimpan' : 'lucuu banget';
-    favCountEl.textContent = String(state.favIds.length);
-  }
-
-  function renderFavPanel() {
-    favList.innerHTML = '';
-    const favCards = GACHA_CARDS.filter((c) => state.favIds.includes(c.id));
-    if (favCards.length === 0) {
-      const p = document.createElement('p');
-      p.className = 'fav-empty';
-      p.textContent = 'belum ada kartu favorit nihh, pencet "lucuu banget" di kartu yang disuka yaa ♡';
-      favList.appendChild(p);
-      return;
-    }
-    favCards.forEach((c) => {
-      const div = document.createElement('div');
-      div.className = 'fav-item';
-      div.textContent = `${c.emoji} ${c.text}`;
-      favList.appendChild(div);
-    });
-  }
-
-  function updateGachaStats() {
-    gachaProgress.textContent = `${state.openedCount} dibuka`;
-    favCountEl.textContent = String(state.favIds.length);
-  }
-
-  function drawAndFlipCard() {
-    if (!gachaCardEl.classList.contains('is-flipped')) {
-      const card = currentCard || pickRandomCard();
-      renderCardContent(card);
-      gachaCardEl.classList.add('is-flipped');
-      state.openedCount += 1;
-      updateGachaStats();
-      saveState();
-      sfxFlip();
-      buzz(10);
-      if (card.rarity === 'rahasia banget') {
-        launchConfetti(28);
-        showToast('woahh sayanggg dapet kartu rahasia!! ♡');
-      }
-      return;
+    // cute glitter dots & stars
+    for (let i = 0; i < 42; i++) {
+      sctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.55)' : 'rgba(220,82,133,0.18)';
+      sctx.beginPath();
+      sctx.arc(Math.random() * w, Math.random() * h, 2 + Math.random() * 4, 0, Math.PI * 2);
+      sctx.fill();
     }
 
-    // flip back briefly, shake, draw a new one, then flip open
-    gachaCardEl.classList.remove('is-flipped');
-    sfxTap();
-    setTimeout(() => {
-      const next = pickRandomCard();
-      renderCardContent(next);
-      gachaCardEl.classList.add('is-shaking');
-      setTimeout(() => {
-        gachaCardEl.classList.remove('is-shaking');
-        gachaCardEl.classList.add('is-flipped');
-        state.openedCount += 1;
-        updateGachaStats();
-        saveState();
-        sfxFlip();
-        if (next.rarity === 'rahasia banget') {
-          launchConfetti(28);
-          showToast('woahh sayanggg dapet kartu rahasia!! ♡');
-        }
-      }, 240);
-    }, 260);
+    // friendly prompt on foil
+    sctx.fillStyle = '#fffcfd';
+    sctx.textAlign = 'center';
+    sctx.font = '700 20px "Fredoka", "Nunito", sans-serif';
+    sctx.fillText('gosok di sinii yaa sayanggg ✨', w / 2, h / 2 - 4);
+    sctx.font = '600 14px "Mali", "Fredoka", sans-serif';
+    sctx.fillStyle = 'rgba(90, 56, 70, 0.72)';
+    sctx.fillText('ada kejutan kecil di baliknya ♡', w / 2, h / 2 + 22);
   }
 
-  // pre-seed first card
-  renderCardContent(pickRandomCard());
-  updateGachaStats();
-
-  gachaCardEl.addEventListener('click', (e) => {
-    if (e.target.closest('#btn-gacha-like')) return;
-    drawAndFlipCard();
-  });
-
-  gachaCardEl.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      drawAndFlipCard();
+  function loadScratchPrize(nextRandom = true) {
+    if (nextRandom) {
+      prizeIdx = (prizeIdx + 1 + Math.floor(Math.random() * (SCRATCH_PRIZES.length - 1))) % SCRATCH_PRIZES.length;
     }
-  });
+    const p = SCRATCH_PRIZES[prizeIdx];
+    scratchTag.textContent = p.tag;
+    scratchEmoji.textContent = p.emoji;
+    scratchText.textContent = p.text;
+    scratchSub.textContent = p.sub;
+    drawScratchFoil();
+  }
 
-  btnGachaDraw.addEventListener('click', drawAndFlipCard);
+  function getCanvasPos(e) {
+    const rect = scratchCanvas.getBoundingClientRect();
+    const scaleX = scratchCanvas.width / rect.width;
+    const scaleY = scratchCanvas.height / rect.height;
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
+    };
+  }
 
-  gachaFilters.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      currentCat = btn.dataset.cat;
-      gachaFilters.forEach((b) => b.classList.toggle('is-active', b === btn));
-      gachaCardEl.classList.remove('is-flipped');
-      renderCardContent(pickRandomCard());
-      sfxTap();
-    });
-  });
-
-  btnGachaLike.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (!currentCard) return;
-    const idx = state.favIds.indexOf(currentCard.id);
-    if (idx === -1) {
-      state.favIds.push(currentCard.id);
-      sfxCheck();
-      spawnHeartShower(6);
-      showToast('kartu disimpan ke favorit sayanggg ♡');
+  function eraseSpot(pt) {
+    sctx.globalCompositeOperation = 'destination-out';
+    sctx.lineCap = 'round';
+    sctx.lineJoin = 'round';
+    sctx.lineWidth = 42;
+    sctx.beginPath();
+    if (lastPt) {
+      sctx.moveTo(lastPt.x, lastPt.y);
+      sctx.lineTo(pt.x, pt.y);
     } else {
-      state.favIds.splice(idx, 1);
-      sfxTap();
-      showToast('kartu dihapus dari favorit');
+      sctx.moveTo(pt.x, pt.y);
+      sctx.lineTo(pt.x + 0.1, pt.y + 0.1);
     }
-    updateLikeButton();
-    renderFavPanel();
+    sctx.stroke();
+    lastPt = pt;
+  }
+
+  function measureScratchedPct() {
+    if (isRevealed) return;
+    const { width, height } = scratchCanvas;
+    const data = sctx.getImageData(0, 0, width, height).data;
+    let cleared = 0;
+    let total = 0;
+    // sample every 12th pixel for instant mobile perf
+    for (let i = 3; i < data.length; i += 48) {
+      total++;
+      if (data[i] < 40) cleared++;
+    }
+    const pct = Math.min(100, Math.round((cleared / Math.max(1, total)) * 100));
+    scratchPctEl.textContent = `gosok: ${pct}%`;
+
+    if (pct >= 45) {
+      revealScratchCard();
+    }
+  }
+
+  function revealScratchCard() {
+    if (isRevealed) return;
+    isRevealed = true;
+    scratchCanvas.classList.add('is-revealed');
+    scratchPctEl.textContent = 'kebuka 100% ✨';
+    state.scratchRevealedCount += 1;
+    updateScratchCount();
     saveState();
-  });
+    sfxSparkle();
+    buzz(18);
+    launchConfetti(36);
+  }
 
-  btnGachaFavs.addEventListener('click', () => {
-    renderFavPanel();
-    favPanel.classList.toggle('hidden');
+  scratchCanvas.addEventListener('pointerdown', (e) => {
+    if (isRevealed) return;
+    isDrawing = true;
+    scratchCanvas.setPointerCapture(e.pointerId);
+    lastPt = null;
+    eraseSpot(getCanvasPos(e));
     sfxTap();
   });
 
-  btnCloseFavs.addEventListener('click', () => {
-    favPanel.classList.add('hidden');
-    sfxTap();
+  scratchCanvas.addEventListener('pointermove', (e) => {
+    if (!isDrawing || isRevealed) return;
+    eraseSpot(getCanvasPos(e));
+    checkThrottle++;
+    if (checkThrottle % 6 === 0) {
+      measureScratchedPct();
+    }
   });
 
-  // ---------- section 4: mini-games ----------
+  function stopScratch() {
+    if (!isDrawing) return;
+    isDrawing = false;
+    lastPt = null;
+    measureScratchedPct();
+  }
+
+  scratchCanvas.addEventListener('pointerup', stopScratch);
+  scratchCanvas.addEventListener('pointercancel', stopScratch);
+
+  btnScratchAuto.addEventListener('click', () => {
+    if (isRevealed) {
+      showToast('kartu ini udah kebuka kok sayanggg ♡');
+      return;
+    }
+    revealScratchCard();
+  });
+
+  btnScratchNext.addEventListener('click', () => {
+    loadScratchPrize(true);
+    sfxTap();
+    showToast('kartu baru udah siap digosok lagii ✦');
+  });
+
+  // wait until layout settles before initial foil draw
+  requestAnimationFrame(() => loadScratchPrize(false));
+
+  // ---------- section 3: wheel & tap-catch mini-game ----------
   const gameTabs = Array.from(document.querySelectorAll('.game-tab'));
-  const panelBubble = document.getElementById('panel-bubble');
-  const panelQuiz = document.getElementById('panel-quiz');
+  const panelWheel = document.getElementById('panel-wheel');
+  const panelCatch = document.getElementById('panel-catch');
 
   gameTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -880,568 +574,344 @@
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-      panelBubble.classList.toggle('hidden', target !== 'bubble');
-      panelQuiz.classList.toggle('hidden', target !== 'quiz');
+      panelWheel.classList.toggle('hidden', target !== 'wheel');
+      panelCatch.classList.toggle('hidden', target !== 'catch');
       sfxTap();
     });
   });
 
-  // game 1: cozy bubble pop
-  const bubbleStage = document.getElementById('bubble-stage');
-  const bubblePopEl = document.getElementById('bubble-pop-count');
-  const bubbleStreakEl = document.getElementById('bubble-streak');
-  const bubbleMsgEl = document.getElementById('bubble-msg');
-  const btnBubbleRefill = document.getElementById('btn-bubble-refill');
-
-  const BUBBLE_COLORS = ['#ffc7db', '#ffd8c4', '#e5d4ff', '#d4f5e7', '#fff0be', '#ffb8d2'];
-  const BUBBLE_ICONS = ['♡', '✦', '🌸', '🎀', '✿', '💗', '🍓'];
-  const POP_WORDS = ['cantik!', 'hebat!', 'gemess!', 'disayang!', 'peluk!', 'manis!', 'kuat!', 'lucuu!', 'istirahat!'];
-
-  let bubbleStreak = 0;
-  let lastPopTime = 0;
-
-  bubblePopEl.textContent = String(state.bubblePops);
-
-  function spawnOneBubble() {
-    const size = 48 + Math.floor(Math.random() * 20);
-    const leftPct = 4 + Math.random() * 76;
-    const topPct = 6 + Math.random() * 68;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'pop-bubble';
-    b.setAttribute('aria-label', 'pecahkan gelembung');
-    b.style.width = `${size}px`;
-    b.style.height = `${size}px`;
-    b.style.left = `${leftPct}%`;
-    b.style.top = `${topPct}%`;
-    b.style.background = BUBBLE_COLORS[Math.floor(Math.random() * BUBBLE_COLORS.length)];
-    b.style.setProperty('--fdur', `${2.8 + Math.random() * 2.2}s`);
-    b.style.setProperty('--dx', `${(Math.random() - 0.5) * 16}px`);
-    b.style.setProperty('--dy', `${(Math.random() - 0.5) * 16}px`);
-    b.textContent = BUBBLE_ICONS[Math.floor(Math.random() * BUBBLE_ICONS.length)];
-
-    b.addEventListener('click', () => popBubble(b));
-    bubbleStage.appendChild(b);
-  }
-
-  function refillBubbles(target = 9) {
-    const existing = bubbleStage.querySelectorAll('.pop-bubble:not(.is-popping)').length;
-    const need = Math.max(0, target - existing);
-    for (let i = 0; i < need; i++) {
-      spawnOneBubble();
-    }
-  }
-
-  function popBubble(el) {
-    if (el.classList.contains('is-popping')) return;
-    const now = Date.now();
-    bubbleStreak = now - lastPopTime < 2200 ? bubbleStreak + 1 : 1;
-    lastPopTime = now;
-
-    state.bubblePops += 1;
-    bubblePopEl.textContent = String(state.bubblePops);
-    bubbleStreakEl.textContent = String(bubbleStreak);
-    saveState();
-
-    // floating compliment word
-    const word = document.createElement('span');
-    word.className = 'pop-word';
-    word.textContent = POP_WORDS[Math.floor(Math.random() * POP_WORDS.length)];
-    word.style.left = `calc(${el.style.left} + ${parseInt(el.style.width, 10) / 2}px)`;
-    word.style.top = `calc(${el.style.top} + ${parseInt(el.style.height, 10) / 2}px)`;
-    bubbleStage.appendChild(word);
-    setTimeout(() => word.remove(), 980);
-
-    el.classList.add('is-popping');
-    sfxBubble(bubbleStreak - 1);
-    buzz(8);
-
-    setTimeout(() => {
-      el.remove();
-      if (bubbleStage.querySelectorAll('.pop-bubble').length <= 3) {
-        refillBubbles(9);
-      } else {
-        spawnOneBubble();
-      }
-    }, 180);
-
-    if (state.bubblePops === 10 || state.bubblePops === 25 || state.bubblePops === 50) {
-      launchConfetti(32);
-      bubbleMsgEl.textContent = `yayyy udah ${state.bubblePops} gelembung pecah! semoga pegellnya ikutan pecah yaa sayanggg ♡`;
-    } else if (bubbleStreak >= 5) {
-      bubbleMsgEl.textContent = `wihh combo ${bubbleStreak}x! seru banget yaa, lanjut pencet sepuasnyaa ✦`;
-    }
-  }
-
-  btnBubbleRefill.addEventListener('click', () => {
-    bubbleStage.querySelectorAll('.pop-bubble').forEach((n) => n.remove());
-    refillBubbles(10);
-    sfxCheck();
-    bubbleMsgEl.textContent = 'gelembung baru udah siap semuaa, pencet lagi yuk sayanggg!';
-  });
-
-  refillBubbles(9);
-
-  // game 2: cute quiz
-  const QUIZ = [
-    {
-      q: 'kalau lagi pegell banget gini, posisi paling mantap menurut sayanggg?',
-      opts: [
-        'rebahan lurus sambil selimutan hangat',
-        'ganjel kaki pake dua bantal empuk',
-        'nyender manja sambil minta dipijitin',
-      ],
-    },
-    {
-      q: 'minuman pendamping paling cocok buat nemenin kaki istirahat?',
-      opts: [
-        'teh hangat manis biar rileks',
-        'susu hangat / cokelat panas gemess',
-        'air hangat dulu, nanti nyusul yang manis',
-      ],
-    },
-    {
-      q: 'siapa cewek paling keren yang udah berjuang sampai hari ini?',
-      opts: [
-        'akuu donggg (iya kamu sayanggg!)',
-        'yang lagi baca web pink ini sekarang',
-        'semua jawaban di atas bener 100%',
-      ],
-    },
-    {
-      q: 'kalau kaki bisa ngomong sekarang, kira-kira dia bakal bilang apa?',
-      opts: [
-        '"tolong pijitin donggg, aku capek"',
-        '"istirahat bentar yaa, kita udah hebat"',
-        '"klaim voucher pijat di bawah cepetan!"',
-      ],
-    },
-    {
-      q: 'setelah semua ini, hal apa yang paling kamu butuhin sekarang?',
-      opts: [
-        'pijat pelan-pelan + puk-puk kepala',
-        'ditemenin santai tanpa mikir macem-macem',
-        'peluk paling hangat dari pacarmu ♡',
-      ],
-    },
+  // game 1: spin the wheel
+  const WHEEL_SLICES = [
+    { label: 'jajan es krim 🍦', color: '#ffd4e4' },
+    { label: 'jalan santai sore 🌸', color: '#fff0c7' },
+    { label: 'minum manis fav 🧋', color: '#d8f5ea' },
+    { label: 'nonton bareng 🎬', color: '#eadcff' },
+    { label: 'makan enak berdua 🍓', color: '#ffdcd0' },
+    { label: 'peluk super lama 🧸', color: '#ffc2d8' },
+    { label: 'foto lucuu bareng 📸', color: '#ffeaf2' },
+    { label: 'tetep dimanja pol 🎀', color: '#e1f2ff' },
   ];
 
-  let quizStep = 0;
-  const quizDots = document.getElementById('quiz-dots');
-  const quizBody = document.getElementById('quiz-body');
-  const quizResult = document.getElementById('quiz-result');
-  const quizBadge = document.getElementById('quiz-badge');
-  const quizResultTitle = document.getElementById('quiz-result-title');
-  const quizResultDesc = document.getElementById('quiz-result-desc');
-  const btnQuizRestart = document.getElementById('btn-quiz-restart');
+  const wheelCanvas = document.getElementById('wheel-canvas');
+  const wctx = wheelCanvas.getContext('2d');
+  const btnSpin = document.getElementById('btn-spin-wheel');
+  const wheelResultBox = document.getElementById('wheel-result-box');
+  const wheelResultText = document.getElementById('wheel-result-text');
 
-  const QUIZ_RESULTS = [
-    {
-      badge: 'juara bertahan 10/10',
-      title: 'ratu langkah paling berharga',
-      desc: 'semua jawabanmu bener semua sayanggg! kakimu udah kerja keras banget, sekarang waktunya dapet pelayanan vip & pijat ekstra lama ♡',
-    },
-    {
-      badge: 'skor: 1000 / 100',
-      title: 'pemilik kaki paling gemess',
-      desc: 'selamat! hasil kuis bilang sayanggg wajib banget dimanjain hari ini, nggak boleh nolak peluk & istirahat cukup yaa ✦',
-    },
-  ];
+  // high-dpi wheel canvas
+  const W_SIZE = 320;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  wheelCanvas.width = W_SIZE * dpr;
+  wheelCanvas.height = W_SIZE * dpr;
+  wctx.scale(dpr, dpr);
 
-  function renderQuiz() {
-    quizDots.innerHTML = '';
-    QUIZ.forEach((_, idx) => {
-      const d = document.createElement('span');
-      d.className = 'q-dot';
-      if (idx < quizStep) d.classList.add('is-done');
-      if (idx === quizStep) d.classList.add('is-current');
-      quizDots.appendChild(d);
+  let wheelAngle = -Math.PI / 2;
+  let isSpinning = false;
+
+  function drawWheel(angle) {
+    const cx = W_SIZE / 2;
+    const cy = W_SIZE / 2;
+    const r = W_SIZE / 2 - 10;
+    const sliceAngle = (Math.PI * 2) / WHEEL_SLICES.length;
+
+    wctx.clearRect(0, 0, W_SIZE, W_SIZE);
+
+    // outer soft border ring
+    wctx.beginPath();
+    wctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+    wctx.fillStyle = '#fffcfd';
+    wctx.fill();
+    wctx.lineWidth = 4;
+    wctx.strokeStyle = '#f2aec7';
+    wctx.stroke();
+
+    WHEEL_SLICES.forEach((slice, i) => {
+      const start = angle + i * sliceAngle;
+      const end = start + sliceAngle;
+      wctx.beginPath();
+      wctx.moveTo(cx, cy);
+      wctx.arc(cx, cy, r, start, end);
+      wctx.closePath();
+      wctx.fillStyle = slice.color;
+      wctx.fill();
+      wctx.lineWidth = 2;
+      wctx.strokeStyle = '#fffcfd';
+      wctx.stroke();
+
+      // label
+      wctx.save();
+      wctx.translate(cx, cy);
+      wctx.rotate(start + sliceAngle / 2);
+      wctx.textAlign = 'right';
+      wctx.fillStyle = '#5a3846';
+      wctx.font = '600 12px "Fredoka", "Nunito", sans-serif';
+      wctx.fillText(slice.label, r - 14, 4);
+      wctx.restore();
     });
 
-    if (quizStep >= QUIZ.length) {
-      quizBody.classList.add('hidden');
-      quizResult.classList.remove('hidden');
-      const res = QUIZ_RESULTS[Math.floor(Math.random() * QUIZ_RESULTS.length)];
-      quizBadge.textContent = res.badge;
-      quizResultTitle.textContent = res.title;
-      quizResultDesc.textContent = res.desc;
-      sfxSparkle();
-      launchConfetti(36);
+    // center cute hub
+    wctx.beginPath();
+    wctx.arc(cx, cy, 24, 0, Math.PI * 2);
+    wctx.fillStyle = '#f26c9c';
+    wctx.fill();
+    wctx.lineWidth = 4;
+    wctx.strokeStyle = '#fffcfd';
+    wctx.stroke();
+
+    wctx.fillStyle = '#fffcfd';
+    wctx.textAlign = 'center';
+    wctx.font = '700 16px "Fredoka", sans-serif';
+    wctx.fillText('♡', cx, cy + 5);
+  }
+
+  drawWheel(wheelAngle);
+
+  const includeWheelWrap = document.getElementById('include-wheel-wrap');
+  const includeWheelToggle = document.getElementById('include-wheel-toggle');
+  const includeWheelLabel = document.getElementById('include-wheel-label');
+
+  function syncWheelAttachment() {
+    if (state.wheelPick) {
+      wheelResultBox.classList.remove('hidden');
+      wheelResultText.textContent = state.wheelPick;
+      includeWheelWrap.classList.remove('hidden');
+      includeWheelLabel.textContent = `sertain hasil roda: "${state.wheelPick}"`;
+      includeWheelToggle.classList.toggle('is-on', state.includeWheel);
+      includeWheelToggle.setAttribute('aria-pressed', String(state.includeWheel));
+    }
+  }
+  syncWheelAttachment();
+
+  includeWheelToggle.addEventListener('click', () => {
+    state.includeWheel = !state.includeWheel;
+    syncWheelAttachment();
+    saveState();
+    sfxTap();
+  });
+
+  btnSpin.addEventListener('click', () => {
+    if (isSpinning) return;
+    isSpinning = true;
+    btnSpin.disabled = true;
+
+    const sliceAngle = (Math.PI * 2) / WHEEL_SLICES.length;
+    const startAngle = wheelAngle;
+    const extraTurns = (4 + Math.random() * 2.5) * Math.PI * 2;
+    const targetAngle = startAngle + extraTurns;
+    const duration = 3400;
+    const t0 = performance.now();
+    let lastSliceIdx = -1;
+
+    function frame(now) {
+      const t = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      wheelAngle = startAngle + (targetAngle - startAngle) * eased;
+      drawWheel(wheelAngle);
+
+      // pointer sits at top (-PI/2)
+      const pointerRel = ((-Math.PI / 2 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const curIdx = Math.floor(pointerRel / sliceAngle) % WHEEL_SLICES.length;
+      if (curIdx !== lastSliceIdx) {
+        lastSliceIdx = curIdx;
+        sfxTick();
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        isSpinning = false;
+        btnSpin.disabled = false;
+        const picked = WHEEL_SLICES[curIdx].label;
+        state.wheelPick = picked;
+        saveState();
+        syncWheelAttachment();
+        sfxSparkle();
+        buzz(20);
+        launchConfetti(40);
+        showToast(`yeayy dapet: ${picked}`, 2800);
+      }
+    }
+
+    requestAnimationFrame(frame);
+  });
+
+  // game 2: tap-catch happy treats
+  const catchStage = document.getElementById('catch-stage');
+  const catchScoreEl = document.getElementById('catch-score');
+  const catchBestEl = document.getElementById('catch-best');
+  const catchMsgEl = document.getElementById('catch-msg');
+  const btnCatchReset = document.getElementById('btn-catch-reset');
+
+  const GOOD_TREATS = [
+    { icon: '🍓', word: 'manis!' },
+    { icon: '🧋', word: 'seger!' },
+    { icon: '🌸', word: 'cantik!' },
+    { icon: '🧸', word: 'peluk!' },
+    { icon: '🎀', word: 'gemess!' },
+    { icon: '👟', word: 'lincah!' },
+    { icon: '🍦', word: 'jajan!' },
+  ];
+
+  let catchScore = 0;
+  catchBestEl.textContent = String(state.catchBest);
+
+  function spawnTreat() {
+    if (catchStage.querySelectorAll('.treat-btn:not(.is-caught)').length >= 8) return;
+    const isCloud = Math.random() < 0.2;
+    const item = isCloud
+      ? { icon: '☁️', word: 'ehh jangan pegell!' }
+      : GOOD_TREATS[Math.floor(Math.random() * GOOD_TREATS.length)];
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `treat-btn ${isCloud ? 'is-cloud' : ''}`;
+    btn.setAttribute('aria-label', isCloud ? 'awan pegel jangan ditekan' : 'tangkap mood manis');
+    btn.textContent = item.icon;
+    btn.style.left = `${6 + Math.random() * 76}%`;
+    btn.style.top = `${8 + Math.random() * 68}%`;
+    btn.style.setProperty('--fdur', `${1.8 + Math.random() * 1.4}s`);
+    btn.style.setProperty('--dx', `${(Math.random() - 0.5) * 18}px`);
+    btn.style.setProperty('--dy', `${(Math.random() - 0.5) * 16}px`);
+
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('is-caught')) return;
+      btn.classList.add('is-caught');
+
+      const word = document.createElement('span');
+      word.className = 'pop-word';
+      word.textContent = item.word;
+      word.style.left = `calc(${btn.style.left} + 27px)`;
+      word.style.top = `calc(${btn.style.top} + 27px)`;
+      catchStage.appendChild(word);
+      setTimeout(() => word.remove(), 950);
+
+      if (isCloud) {
+        catchScore = Math.max(0, catchScore - 1);
+        sfxOops();
+        catchMsgEl.textContent = 'upss kepencet awan pegell! usir jauh-jauh yaa hehee';
+      } else {
+        catchScore += 1;
+        if (catchScore > state.catchBest) {
+          state.catchBest = catchScore;
+          catchBestEl.textContent = String(state.catchBest);
+          saveState();
+        }
+        sfxCheck();
+        buzz(8);
+        if (catchScore === 15 || catchScore === 30) {
+          launchConfetti(30);
+          catchMsgEl.textContent = `wahh ${catchScore} mood manis ketangkep! lincah banget kamuu ♡`;
+        }
+      }
+
+      catchScoreEl.textContent = String(catchScore);
+      setTimeout(() => {
+        btn.remove();
+        spawnTreat();
+      }, 170);
+    });
+
+    catchStage.appendChild(btn);
+
+    // gently recycle unclicked items so stage stays fresh
+    setTimeout(() => {
+      if (btn.isConnected && !btn.classList.contains('is-caught')) {
+        btn.remove();
+        spawnTreat();
+      }
+    }, 3400 + Math.random() * 1600);
+  }
+
+  function resetCatchStage() {
+    catchStage.querySelectorAll('.treat-btn').forEach((n) => n.remove());
+    catchScore = 0;
+    catchScoreEl.textContent = '0';
+    catchMsgEl.textContent = 'tap yang lucuu-lucuu yaa (🍓🧋🌸🧸), hindari awan pegell ☁️ hehee!';
+    for (let i = 0; i < 6; i++) spawnTreat();
+  }
+
+  btnCatchReset.addEventListener('click', () => {
+    resetCatchStage();
+    sfxTap();
+  });
+
+  for (let i = 0; i < 6; i++) spawnTreat();
+
+  // ---------- section 4: openable envelope & whatsapp ----------
+  const envelopeWidget = document.getElementById('envelope-widget');
+  const envelopeTrigger = document.getElementById('envelope-trigger');
+  const envelopeLetter = document.getElementById('envelope-letter');
+  const btnCloseEnv = document.getElementById('btn-close-env');
+  const letterInput = document.getElementById('letter-input');
+  const quickNoteChips = Array.from(document.querySelectorAll('.quick-note-chip'));
+  const btnSendWa = document.getElementById('btn-send-wa');
+  const waFallbackLink = document.getElementById('wa-fallback-link');
+
+  letterInput.value = state.draftLetter || '';
+
+  function openEnvelope() {
+    envelopeWidget.classList.add('is-open');
+    envelopeLetter.setAttribute('aria-hidden', 'false');
+    sfxSparkle();
+    buzz(14);
+    spawnHeartShower(10);
+  }
+
+  function closeEnvelope() {
+    envelopeWidget.classList.remove('is-open');
+    envelopeLetter.setAttribute('aria-hidden', 'true');
+    sfxTap();
+  }
+
+  envelopeTrigger.addEventListener('click', openEnvelope);
+  btnCloseEnv.addEventListener('click', closeEnvelope);
+
+  quickNoteChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const snippet = chip.dataset.text.toLowerCase();
+      const cur = letterInput.value.trim();
+      letterInput.value = cur ? `${cur}\n${snippet}` : snippet;
+      state.draftLetter = letterInput.value.toLowerCase();
+      saveState();
+      sfxTap();
+      letterInput.focus();
+    });
+  });
+
+  letterInput.addEventListener('input', (e) => {
+    state.draftLetter = e.target.value.toLowerCase();
+    saveState();
+  });
+
+  btnSendWa.addEventListener('click', () => {
+    const rawMsg = letterInput.value.trim().toLowerCase();
+    if (!rawMsg) {
+      sfxOops();
+      letterInput.classList.remove('is-shake');
+      void letterInput.offsetWidth;
+      letterInput.classList.add('is-shake');
+      letterInput.focus();
+      showToast('tulis dikit dulu di suratnya yaa sayanggg, atau klik contoh di atas ♡', 2800);
       return;
     }
 
-    quizBody.classList.remove('hidden');
-    quizResult.classList.add('hidden');
-    const item = QUIZ[quizStep];
-    quizBody.innerHTML = '';
+    let finalMsg = rawMsg;
+    if (state.wheelPick && state.includeWheel) {
+      finalMsg += `\n\n(ps: roda rencana tadi jatoh ke "${state.wheelPick}" yaa hehee ♡)`;
+    }
 
-    const qEl = document.createElement('p');
-    qEl.className = 'quiz-q';
-    qEl.textContent = `${quizStep + 1}. ${item.q}`;
-    quizBody.appendChild(qEl);
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(finalMsg)}`;
+    waFallbackLink.href = waUrl;
+    waFallbackLink.classList.remove('hidden');
 
-    const optWrap = document.createElement('div');
-    optWrap.className = 'quiz-options';
-    item.opts.forEach((optText) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'quiz-opt';
-      b.textContent = optText;
-      b.addEventListener('click', () => {
-        sfxCheck();
-        buzz(10);
-        quizStep += 1;
-        renderQuiz();
-      });
-      optWrap.appendChild(b);
-    });
-    quizBody.appendChild(optWrap);
-  }
-
-  btnQuizRestart.addEventListener('click', () => {
-    quizStep = 0;
-    renderQuiz();
-    sfxTap();
-  });
-
-  renderQuiz();
-
-  // ---------- section 5: claimable massage voucher ----------
-  const voucherTicket = document.getElementById('voucher-ticket');
-  const voucherCodeEl = document.getElementById('voucher-code');
-  const voucherDateEl = document.getElementById('voucher-date');
-  const voucherAreaEl = document.getElementById('voucher-summary-area');
-  const voucherDurEl = document.getElementById('voucher-summary-duration');
-  const voucherBonusEl = document.getElementById('voucher-summary-bonuses');
-  const voucherNoteEl = document.getElementById('voucher-summary-note');
-  const voucherNoteInput = document.getElementById('voucher-note-input');
-  const voucherControls = document.getElementById('voucher-controls');
-  const voucherClaimedActions = document.getElementById('voucher-claimed-actions');
-  const btnClaimVoucher = document.getElementById('btn-claim-voucher');
-  const btnSaveVoucher = document.getElementById('btn-save-voucher');
-  const btnCopyVoucher = document.getElementById('btn-copy-voucher');
-  const btnResetVoucher = document.getElementById('btn-reset-voucher');
-
-  const vAreaChips = Array.from(document.querySelectorAll('.v-area-chip'));
-  const vDurChips = Array.from(document.querySelectorAll('.v-dur-chip'));
-  const vBonusChips = Array.from(document.querySelectorAll('.v-bonus-chip'));
-
-  function formatIndoDateLower(date) {
-    const months = ['jan', 'feb', 'mar', 'apr', 'mei', 'jun', 'jul', 'agu', 'sep', 'okt', 'nov', 'des'];
-    const d = date.getDate();
-    const m = months[date.getMonth()];
-    const y = date.getFullYear();
-    const hh = String(date.getHours()).padStart(2, '0');
-    const mm = String(date.getMinutes()).padStart(2, '0');
-    return `${d} ${m} ${y} · ${hh}:${mm}`;
-  }
-
-  function renderVoucher() {
-    const v = state.voucher;
-    voucherCodeEl.textContent = v.code;
-    voucherAreaEl.textContent = v.area;
-    voucherDurEl.textContent = v.duration;
-    voucherBonusEl.textContent = v.bonuses.length ? v.bonuses.join(', ') : 'peluk ekstra aja';
-    voucherNoteEl.textContent = v.note.trim() ? v.note.trim().toLowerCase() : 'pijat pelan-pelan yaa sayanggg';
-    voucherNoteInput.value = v.note;
-    voucherDateEl.textContent = v.claimed && v.claimedAt ? `diklaim ${v.claimedAt}` : 'siap diklaim kapan ajaa';
-
-    vAreaChips.forEach((c) => c.classList.toggle('is-active', c.dataset.area === v.area));
-    vDurChips.forEach((c) => c.classList.toggle('is-active', c.dataset.dur === v.duration));
-    vBonusChips.forEach((c) => c.classList.toggle('is-active', v.bonuses.includes(c.dataset.bonus)));
-
-    voucherTicket.classList.toggle('is-claimed', v.claimed);
-    voucherControls.classList.toggle('hidden', v.claimed);
-    voucherClaimedActions.classList.toggle('hidden', !v.claimed);
-  }
-
-  vAreaChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      state.voucher.area = chip.dataset.area;
-      renderVoucher();
-      saveState();
-      sfxTap();
-    });
-  });
-
-  vDurChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      state.voucher.duration = chip.dataset.dur;
-      renderVoucher();
-      saveState();
-      sfxTap();
-    });
-  });
-
-  vBonusChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const val = chip.dataset.bonus;
-      const idx = state.voucher.bonuses.indexOf(val);
-      if (idx === -1) state.voucher.bonuses.push(val);
-      else state.voucher.bonuses.splice(idx, 1);
-      renderVoucher();
-      saveState();
-      sfxTap();
-    });
-  });
-
-  voucherNoteInput.addEventListener('input', (e) => {
-    state.voucher.note = e.target.value.toLowerCase();
-    voucherNoteEl.textContent = state.voucher.note.trim() || 'pijat pelan-pelan yaa sayanggg';
-    saveState();
-  });
-
-  btnClaimVoucher.addEventListener('click', () => {
-    state.voucher.claimed = true;
-    state.voucher.claimedAt = formatIndoDateLower(new Date());
-    renderVoucher();
-    saveState();
     sfxSparkle();
-    buzz(30);
-    launchConfetti(60);
+    buzz(24);
     spawnHeartShower(16);
-    showToast('yeayy voucher resmi diklaim! tinggal kirim ke aku yaa ♡', 3200);
-  });
+    showToast('meluncur ke whatsapp dia sekarang yaa 💌', 2600);
 
-  btnResetVoucher.addEventListener('click', () => {
-    state.voucher.claimed = false;
-    state.voucher.code = makeVoucherCode();
-    state.voucher.claimedAt = '';
-    renderVoucher();
-    saveState();
-    sfxTap();
-    showToast('oke sayanggg, silakan atur voucher barunya yaa');
-  });
-
-  btnCopyVoucher.addEventListener('click', async () => {
-    const v = state.voucher;
-    const bonusText = v.bonuses.length ? v.bonuses.join(' + ') : 'peluk ekstra';
-    const noteText = v.note.trim() ? v.note.trim().toLowerCase() : 'pijat pelan-pelan yaa';
-    const msg = `sayanggg aku klaim voucher pijat nihh ♡\nkode: ${v.code}\narea: ${v.area}\ndurasi: ${v.duration}\nbonus: ${bonusText}\ncatatan: ${noteText}\ndiklaim: ${v.claimedAt}\ncepet pijitin yaa hehee`;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(msg);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = msg;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
-      sfxCheck();
-      showToast('pesan udah disalin! tinggal paste ke chat aku yaa ♡');
-    } catch {
-      showToast('ups gagal salin otomatis, bisa screenshot vouchernya aja yaa');
+    const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+    if (!win) {
+      window.location.href = waUrl;
     }
-  });
-
-  // export crisp soft-pinky voucher png using canvas
-  function roundRectPath(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-
-  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = text.split(' ');
-    let line = '';
-    let curY = y;
-    for (let i = 0; i < words.length; i++) {
-      const test = line ? `${line} ${words[i]}` : words[i];
-      if (ctx.measureText(test).width > maxWidth && line) {
-        ctx.fillText(line, x, curY);
-        line = words[i];
-        curY += lineHeight;
-      } else {
-        line = test;
-      }
-    }
-    if (line) ctx.fillText(line, x, curY);
-    return curY;
-  }
-
-  btnSaveVoucher.addEventListener('click', () => {
-    const v = state.voucher;
-    const canvas = document.createElement('canvas');
-    const W = 720;
-    const H = 540;
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-
-    // soft pink bg
-    const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#fff4f8');
-    bg.addColorStop(0.5, '#ffe3ed');
-    bg.addColorStop(1, '#ffeff5');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
-
-    // outer card
-    roundRectPath(ctx, 36, 40, W - 72, H - 76, 34);
-    ctx.fillStyle = '#fffcfd';
-    ctx.fill();
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = '#f2aec7';
-    ctx.stroke();
-
-    // cute bow doodle centered on top border
-    ctx.save();
-    ctx.translate(W / 2, 40);
-    ctx.fillStyle = '#f79aba';
-    ctx.strokeStyle = '#b9567b';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.ellipse(-20, 0, 20, 12, -0.22, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(20, 0, 20, 12, 0.22, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#ffe1ec';
-    ctx.beginPath();
-    ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-
-    // subtle left & right ticket notches
-    ctx.fillStyle = '#ffe6ef';
-    ctx.beginPath();
-    ctx.arc(36, H / 2 + 24, 18, 0, Math.PI * 2);
-    ctx.arc(W - 36, H / 2 + 24, 18, 0, Math.PI * 2);
-    ctx.fill();
-
-    // title text (strictly lowercase!)
-    ctx.fillStyle = '#ac8293';
-    ctx.font = '600 20px "Fredoka", "Nunito", sans-serif';
-    ctx.fillText('tiket manja · berlaku selamanya', 72, 102);
-
-    ctx.fillStyle = '#dc5285';
-    ctx.font = '700 40px "Fredoka", "Nunito", sans-serif';
-    ctx.fillText('gratis pijat kaki ♡', 72, 150);
-
-    // code pill
-    roundRectPath(ctx, W - 228, 88, 156, 40, 20);
-    ctx.fillStyle = '#ffe4ee';
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = '#f2aec7';
-    ctx.stroke();
-    ctx.fillStyle = '#dc5285';
-    ctx.font = '700 18px "Fredoka", "Nunito", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(v.code, W - 150, 114);
-    ctx.textAlign = 'left';
-
-    // dashed divider
-    ctx.save();
-    ctx.setLineDash([10, 8]);
-    ctx.strokeStyle = '#f2aec7';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(72, 180);
-    ctx.lineTo(W - 72, 180);
-    ctx.stroke();
-    ctx.restore();
-
-    // details
-    const rows = [
-      ['buat', 'sayanggg tersayang ♡'],
-      ['area', v.area],
-      ['durasi', v.duration],
-      ['bonus', v.bonuses.length ? v.bonuses.join(', ') : 'peluk ekstra aja'],
-      ['catatan', v.note.trim() ? v.note.trim().toLowerCase() : 'pijat pelan-pelan yaa sayanggg'],
-    ];
-
-    let ry = 224;
-    rows.forEach(([k, val]) => {
-      ctx.fillStyle = '#ac8293';
-      ctx.font = '600 20px "Fredoka", "Nunito", sans-serif';
-      ctx.fillText(k, 72, ry);
-
-      ctx.fillStyle = '#5a3846';
-      ctx.font = '700 22px "Nunito", sans-serif';
-      ry = wrapCanvasText(ctx, val.toLowerCase(), 178, ry, 340, 28);
-      ry += 38;
-    });
-
-    // stamp
-    ctx.save();
-    ctx.translate(W - 156, H - 156);
-    ctx.rotate(-0.22);
-    roundRectPath(ctx, -78, -36, 156, 72, 16);
-    ctx.fillStyle = 'rgba(255, 240, 245, 0.92)';
-    ctx.fill();
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = '#dc5285';
-    ctx.stroke();
-    ctx.fillStyle = '#dc5285';
-    ctx.textAlign = 'center';
-    ctx.font = '700 20px "Fredoka", "Nunito", sans-serif';
-    ctx.fillText('udah diklaim', 0, -4);
-    ctx.fillText('♡ resmi ♡', 0, 22);
-    ctx.restore();
-
-    // footer divider & text
-    ctx.save();
-    ctx.setLineDash([4, 6]);
-    ctx.strokeStyle = '#f2aec7';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(72, H - 96);
-    ctx.lineTo(W - 72, H - 96);
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.fillStyle = '#ac8293';
-    ctx.font = '600 18px "Fredoka", "Nunito", sans-serif';
-    ctx.fillText(`diklaim ${v.claimedAt}`, 72, H - 62);
-    ctx.textAlign = 'right';
-    ctx.fillText('ttd. pacarmu', W - 72, H - 62);
-
-    try {
-      const link = document.createElement('a');
-      link.download = `voucher-pijat-${v.code}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      sfxSparkle();
-      showToast('gambar voucher udah disimpan yaa sayanggg ♡');
-    } catch {
-      showToast('bisa screenshot langsung aja vouchernya yaa sayanggg');
-    }
-  });
-
-  renderVoucher();
-
-  // ---------- footer hug button ----------
-  const btnSendHug = document.getElementById('btn-send-hug');
-  const hugCountEl = document.getElementById('hug-count');
-
-  function updateHugCount() {
-    hugCountEl.textContent = String(state.hugCount);
-  }
-  updateHugCount();
-
-  btnSendHug.addEventListener('click', () => {
-    state.hugCount += 1;
-    updateHugCount();
-    saveState();
-    sfxSparkle();
-    buzz(16);
-    spawnHeartShower(16);
-    showToast(
-      state.hugCount >= 5
-        ? `wahh udah ${state.hugCount} peluk terkirim! makasih sayanggg ♡`
-        : 'peluk balik udah diterima, hangat bangettt ♡'
-    );
   });
 })();
