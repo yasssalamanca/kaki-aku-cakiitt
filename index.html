@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffe6ee" id="meta-theme-color" />
-  <meta name="description" content="yeayyy kakinya udaa baikann! tempat selebrasi kecil serba pink buat kamuu sama surat rahasia di akhir" />
-  <title>yeyyy kakinya udaa baikann ♡</title>
+  <meta name="theme-color" content="#ffe8f1" id="meta-theme-color" />
+  <meta name="description" content="rekap akhir 2026 dan countdown menuju tahun baru 2027 bersama sayanggg" />
+  <title>rekap 2026 → 2027 · sayanggg ♡</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,379 +14,472 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- soft ambient pastel decorations -->
+  <!-- soft pinky starry ambiance -->
   <div class="ambient-bg" aria-hidden="true">
-    <span class="ambient-dot d1"></span>
-    <span class="ambient-dot d2"></span>
-    <span class="ambient-dot d3"></span>
-    <span class="ambient-dot d4"></span>
-    <span class="ambient-heart h1">♡</span>
-    <span class="ambient-heart h2">✦</span>
-    <span class="ambient-heart h3">🌸</span>
-    <span class="ambient-heart h4">✿</span>
+    <span class="ambient-orb o1"></span>
+    <span class="ambient-orb o2"></span>
+    <span class="ambient-orb o3"></span>
+    <span class="twinkle-star s1">✦</span>
+    <span class="twinkle-star s2">♡</span>
+    <span class="twinkle-star s3">✧</span>
+    <span class="twinkle-star s4">✿</span>
+    <span class="twinkle-star s5">✦</span>
   </div>
 
-  <!-- fx overlays -->
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <!-- fireworks & confetti canvas -->
+  <canvas id="fw-canvas" aria-hidden="true"></canvas>
   <div id="floating-hearts-layer" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- top bar -->
+    <!-- compact topbar -->
     <header class="topbar">
       <a href="#top" class="brand-pill" aria-label="kembali ke atas">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>happy steps club ♡</span>
+        <span>2026 → 2027 · kita ♡</span>
       </a>
 
-      <div class="topbar-actions">
-        <button type="button" id="btn-sound" class="icon-btn" aria-label="nyalakan atau matikan suara lucu" aria-pressed="true" title="suara">
-          <svg id="sound-icon-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
-            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
-            <path d="M18.8 5.5a9.5 9.5 0 0 1 0 13"></path>
-          </svg>
-          <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
-            <path d="m21 9-6 6"></path>
-            <path d="m15 9 6 6"></path>
-          </svg>
-        </button>
-
-        <button type="button" id="btn-theme" class="icon-btn" aria-label="ganti mode bobok malam" aria-pressed="false" title="mode bobok">
-          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"></path>
-          </svg>
-          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.2"></circle>
-            <path d="M12 2.5v2.2M12 19.3v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6"></path>
-          </svg>
-        </button>
-      </div>
+      <button type="button" id="btn-theme" class="icon-btn" aria-label="ganti mode malam lembut" aria-pressed="false" title="mode malam">
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"></path>
+        </svg>
+        <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6"></path>
+        </svg>
+      </button>
     </header>
 
     <main id="top" class="content-stack">
-      <!-- hero celebration card -->
+      <!-- opening hero -->
       <section class="card hero-card">
-        <div class="sticker-badge">misi pemulihan berhasil ✦</div>
+        <div class="sticker-badge">edisi malam tahun baru · 2026 → 2027</div>
 
-        <!-- happy cheering mascot & dancing cozy feet -->
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 280 158" class="mascot-svg">
-            <ellipse cx="140" cy="140" rx="102" ry="13" class="svg-shadow" />
+        <div class="hero-emblem" aria-hidden="true">
+          <svg viewBox="0 0 240 116" width="230" height="112">
+            <ellipse cx="120" cy="100" rx="84" ry="11" class="svg-shadow" />
+            <!-- cute floating stars & hearts -->
+            <text x="24" y="42" fill="#f26c9c" font-size="16" class="twinkle">✦</text>
+            <text x="204" y="34" fill="#ffb067" font-size="16" class="twinkle-delay">✧</text>
+            <circle cx="52" cy="24" r="4" fill="#ffd1e1" class="float-slow" />
+            <circle cx="188" cy="74" r="5" fill="#d4f5e7" class="float-delay" />
 
-            <!-- festive sparkles & ribbons -->
-            <text x="26" y="42" fill="#f4729f" font-size="16" class="twinkle">✦</text>
-            <text x="242" y="38" fill="#ffad66" font-size="17" class="twinkle-delay">✧</text>
-            <circle cx="48" cy="24" r="4.5" fill="#ffd1e1" class="float-slow" />
-            <circle cx="222" cy="22" r="5" fill="#d4f5e7" class="float-delay" />
-            <path d="M234 78c0-4 6-6.5 8.5-2.5 2.5-4 8.5-1.5 8.5 2.5 0 4.5-8.5 9-8.5 9s-8.5-4.5-8.5-9Z" fill="#ff8fb7" class="float-slow" />
-            <path d="M22 86c0-4 5.5-6 7.5-2 2-4 7.5-2 7.5 2 0 4-7.5 8-7.5 8s-7.5-4-7.5-8Z" fill="#ffa9c6" class="float-delay" />
-
-            <!-- cheering bunny-mochi -->
-            <g class="mochi-cheer">
-              <ellipse cx="78" cy="36" rx="12" ry="24" transform="rotate(-18 78 36)" fill="#fff7fa" stroke="#c9809a" stroke-width="3" />
-              <ellipse cx="78" cy="37" rx="6" ry="14" transform="rotate(-18 78 37)" fill="#ffb9d0" />
-              <ellipse cx="118" cy="32" rx="12" ry="24" transform="rotate(14 118 32)" fill="#fff7fa" stroke="#c9809a" stroke-width="3" />
-              <ellipse cx="118" cy="33" rx="6" ry="14" transform="rotate(14 118 33)" fill="#ffb9d0" />
-
-              <!-- little pink bow -->
-              <g transform="translate(113 41) rotate(14)">
-                <ellipse cx="-7" cy="0" rx="6.5" ry="4.5" fill="#f4729f" stroke="#b9567b" stroke-width="1.8" />
-                <ellipse cx="7" cy="0" rx="6.5" ry="4.5" fill="#f4729f" stroke="#b9567b" stroke-width="1.8" />
-                <circle cx="0" cy="0" r="3.2" fill="#ffd6e5" stroke="#b9567b" stroke-width="1.8" />
-              </g>
-
-              <!-- body -->
-              <path d="M54 94c0-28 20-45 46-45s46 17 46 45c0 22-15 36-46 36s-46-14-46-36Z" fill="#fff7fa" stroke="#c9809a" stroke-width="3.2" />
-
-              <!-- happy squinting eyes (^ ^) -->
-              <path d="M74 84q6-7 12 0" fill="none" stroke="#5a3846" stroke-width="3" stroke-linecap="round" />
-              <path d="M112 84q6-7 12 0" fill="none" stroke="#5a3846" stroke-width="3" stroke-linecap="round" />
-
-              <!-- rosy cheeks -->
-              <ellipse cx="71" cy="93" rx="8" ry="4.6" fill="#ff9cc0" opacity="0.72" />
-              <ellipse cx="127" cy="93" rx="8" ry="4.6" fill="#ff9cc0" opacity="0.72" />
-
-              <!-- big joyful smile -->
-              <path d="M90 92c4 7 14 7 18 0" fill="#ff9ab8" stroke="#5a3846" stroke-width="2.4" stroke-linecap="round" />
-
-              <!-- cheering raised paws -->
-              <ellipse cx="52" cy="78" rx="9" ry="7" transform="rotate(-28 52 78)" fill="#fff7fa" stroke="#c9809a" stroke-width="2.8" />
-              <ellipse cx="146" cy="78" rx="9" ry="7" transform="rotate(28 146 78)" fill="#fff7fa" stroke="#c9809a" stroke-width="2.8" />
+            <!-- twin pastel moons / calendar hearts -->
+            <g class="float-slow">
+              <rect x="44" y="28" width="66" height="58" rx="16" fill="#fff7fa" stroke="#c9809a" stroke-width="2.8" transform="rotate(-6 77 57)" />
+              <rect x="48" y="30" width="58" height="16" rx="8" fill="#f9adc8" transform="rotate(-6 77 57)" />
+              <text x="77" y="72" text-anchor="middle" fill="#8d6173" font-family="Fredoka, sans-serif" font-size="19" font-weight="700" transform="rotate(-6 77 57)">2026</text>
             </g>
 
-            <!-- pair of happy dancing feet in soft pink socks -->
-            <g class="happy-foot-l">
-              <path d="M168 68c0-2 2-4 4-4h18c2.5 0 4 2 4 4v22c0 6 5 9 12 11 7 2 11 7 11 12 0 7-6 11-15 11h-26c-8 0-12-5-12-13 0-6 4-12 4-20V68Z" fill="#ffe1ec" stroke="#c9809a" stroke-width="2.8" stroke-linejoin="round" />
-              <rect x="166" y="64" width="30" height="11" rx="5.5" fill="#f79aba" stroke="#b9567b" stroke-width="2.2" />
+            <g class="float-delay">
+              <rect x="130" y="26" width="66" height="58" rx="16" fill="#fff7fa" stroke="#dc5285" stroke-width="2.8" transform="rotate(6 163 55)" />
+              <rect x="134" y="28" width="58" height="16" rx="8" fill="#f26c9c" transform="rotate(6 163 55)" />
+              <text x="163" y="70" text-anchor="middle" fill="#dc5285" font-family="Fredoka, sans-serif" font-size="19" font-weight="700" transform="rotate(6 163 55)">2027</text>
             </g>
 
-            <g class="happy-foot-r">
-              <path d="M214 58c0-2 2-4 4-4h18c2.5 0 4 2 4 4v22c0 6 5 9 12 11 7 2 11 7 11 12 0 7-6 11-15 11h-26c-8 0-12-5-12-13 0-6 4-12 4-20V58Z" fill="#ffd2e2" stroke="#c9809a" stroke-width="2.8" stroke-linejoin="round" />
-              <rect x="212" y="54" width="30" height="11" rx="5.5" fill="#f4729f" stroke="#b9567b" stroke-width="2.2" />
-            </g>
-
-            <!-- tiny floating "bye pegel" sticker -->
-            <g class="float-slow" transform="translate(206 32)">
-              <rect x="-28" y="-11" width="56" height="22" rx="11" fill="#fff4cf" stroke="#e4b472" stroke-width="1.8" />
-              <text x="0" y="4" text-anchor="middle" fill="#a86d39" font-size="10.5" font-family="Fredoka, sans-serif" font-weight="600">sembuh!</text>
-            </g>
+            <!-- center heart connector -->
+            <path d="M120 46c-4-7-15-5-15 4 0 8 15 16 15 16s15-8 15-16c0-9-11-11-15-4Z" fill="#ff74a5" stroke="#fff7fa" stroke-width="2.5" />
           </svg>
         </div>
 
-        <h1 class="hero-title">yeyyy, kakinya udaa baikann yaaa?</h1>
+        <h1 class="hero-title">sebelum 2026 resmi selesai, ada cerita kecil tentang kita ♡</h1>
         <p class="hero-sub">
-          ikut seneng banget dengernyaa!! akhirnya kamuu bisa melangkah santai lagii tanpa cakittt. tapi tetep pelan-pelan dulu yaa sayanggg, jangan langsung capek lagii ♡
+          dari chat random soal akun mlbb, sampai jadi hal paling manis yang aku tunggu tiap pergantian tahun. baca pelan-pelan yaa sayanggg ♪
         </p>
 
         <div class="hero-actions">
-          <button type="button" id="btn-celebrate" class="btn btn-primary">pencet buat selebrasi ✨</button>
-          <a href="#sec-envelope" id="btn-to-envelope" class="btn btn-soft">buka amplop di akhir 💌</a>
+          <button type="button" id="btn-start-recap" class="btn btn-primary">
+            buka rekap + putar "those eyes" ♪
+          </button>
+          <a href="#sec-countdown" id="btn-to-countdown" class="btn btn-soft">
+            cek countdown 2027 ✦
+          </a>
         </div>
       </section>
 
-      <!-- sticky quick nav -->
-      <nav id="quick-nav" class="quick-nav" aria-label="navigasi bagian">
-        <a href="#sec-mood" class="nav-pill" data-nav="sec-mood">kabar</a>
-        <a href="#sec-scratch" class="nav-pill" data-nav="sec-scratch">gosok</a>
-        <a href="#sec-play" class="nav-pill" data-nav="sec-play">main</a>
-        <a href="#sec-envelope" class="nav-pill" data-nav="sec-envelope">amplop</a>
+      <!-- sticky chapter nav -->
+      <nav id="quick-nav" class="quick-nav" aria-label="navigasi cerita">
+        <a href="#sec-story" class="nav-pill" data-nav="sec-story">cerita</a>
+        <a href="#sec-chat" class="nav-pill" data-nav="sec-chat">chat ⭐</a>
+        <a href="#sec-gallery" class="nav-pill" data-nav="sec-gallery">galeri</a>
+        <a href="#sec-storage" class="nav-pill" data-nav="sec-storage">memori</a>
+        <a href="#sec-countdown" class="nav-pill" data-nav="sec-countdown">2027</a>
       </nav>
 
-      <!-- section 1: recovery mood & pinky promise -->
-      <section id="sec-mood" class="card section-card">
+      <!-- section 1: 2026 timeline story -->
+      <section id="sec-story" class="card section-card">
         <div class="section-head">
-          <span class="mini-tag">01 · cek kabar sayanggg</span>
-          <h2>rasanya gimana sekarang kakinya?</h2>
-          <p class="section-desc">pilih aja yang paling cocok sama kondisi kamuu saat inii yaa</p>
+          <span class="mini-tag">bab 01 · awal cerita kita di 2026</span>
+          <h2>plot twist paling manis di akhir tahun</h2>
+          <p class="section-desc">nggak pernah nyangka obrolan receh bisa jadi sepanjang & sehangat ini</p>
         </div>
 
-        <div class="mood-grid" role="group" aria-label="pilih kabar kondisi kaki">
-          <button type="button" class="mood-card" data-mood="seger">
-            <span class="mood-emoji" aria-hidden="true">🩰</span>
-            <span class="mood-label">100% seger pol!</span>
-          </button>
-          <button type="button" class="mood-card" data-mood="dikit">
-            <span class="mood-emoji" aria-hidden="true">🌷</span>
-            <span class="mood-label">90% tinggal dikit</span>
-          </button>
-          <button type="button" class="mood-card" data-mood="manja">
-            <span class="mood-emoji" aria-hidden="true">🧸</span>
-            <span class="mood-label">masih butuh manja</span>
-          </button>
-          <button type="button" class="mood-card" data-mood="puji">
-            <span class="mood-emoji" aria-hidden="true">🎀</span>
-            <span class="mood-label">pengen dipuji dulu</span>
-          </button>
-        </div>
+        <div class="timeline">
+          <!-- milestone 1 -->
+          <article class="tl-item reveal">
+            <div class="tl-dot" aria-hidden="true">💬</div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="date-pill">23 november 2026</span>
+                <span class="tiny-badge">bales status wa</span>
+              </div>
+              <h3>awal mula yang random pol</h3>
+              <p>
+                entah gimana ceritanya, kamuu tiba-tiba ngebuka sebuah komunikasi lewat balesan status wa tentang akun mlbb yang lagi mau aku jual. lucunya, di sinii kamuu nawar akunnya bener-bener ga ngotakkkk 😭
+              </p>
+              <button type="button" class="mini-react-btn" data-toast="tapi justru dari tawar-menawar ga ngotak itu semuanya dimulai wkwk ♡">
+                klik kalau inget momen ini 😂
+              </button>
+            </div>
+          </article>
 
-        <div id="mood-reply-box" class="reply-bubble">
-          <p id="mood-reply-text">tap salah satu di atas yaa sayanggg, aku mau tau kabar kakinyaa ♡</p>
-        </div>
+          <!-- milestone 2 -->
+          <article class="tl-item reveal">
+            <div class="tl-dot" aria-hidden="true">🎂</div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="date-pill">25 november 2026</span>
+                <span class="tiny-badge">ulang tahun ke-19</span>
+              </div>
+              <h3>ucapan yang bikin seneng sampe sekarang</h3>
+              <p>
+                dua hari kemudian, kamuu ngucapinn ulang tahun aku yang ke-19. jujur, sampe sekarang aku masih seneng bangett tiap ingetnya. ternyata nggak berhenti di situ — komunikasi kita malah entah kenapa manjang terus.
+              </p>
+            </div>
+          </article>
 
-        <!-- pinky promise checklist -->
-        <div class="pact-box">
-          <div class="pact-head">
-            <span class="sub-label">janji manis abis sembuh yaa:</span>
-            <span id="pact-status" class="tiny-counter">0/3</span>
-          </div>
-          <div class="progress-track" aria-hidden="true">
-            <div id="pact-fill" class="progress-fill" style="width: 0%"></div>
-          </div>
-          <div class="pact-list">
-            <button type="button" class="pact-pill" data-pact="air" aria-pressed="false">
-              <span class="check-circle" aria-hidden="true"></span>
-              <span>tetep rajin minum air putih</span>
-            </button>
-            <button type="button" class="pact-pill" data-pact="istirahat" aria-pressed="false">
-              <span class="check-circle" aria-hidden="true"></span>
-              <span>jangan berdiri kelamaan tanpa duduk</span>
-            </button>
-            <button type="button" class="pact-pill" data-pact="bilang" aria-pressed="false">
-              <span class="check-circle" aria-hidden="true"></span>
-              <span>kalau mulai pegell lagii langsung bilang aku</span>
-            </button>
-          </div>
-          <div id="pact-badge" class="pact-badge hidden">
-            sahh! pinky promise udah dikunci yaa sayanggg ♡
-          </div>
+          <!-- milestone 3 -->
+          <article class="tl-item reveal">
+            <div class="tl-dot" aria-hidden="true">🧸</div>
+            <div class="tl-card tl-card-highlight">
+              <div class="tl-top">
+                <span class="date-pill">flashback</span>
+                <span class="tiny-badge">dari kelas 5 sd</span>
+              </div>
+              <h3>at least kita adalah "temen iduppp"</h3>
+              <p>
+                kita pun sempet flashback dan cerita-cerita banyak hal satu sama lain. aku pernah mention ke kamuu kalau dari zaman kelas 5 sd sampe detik ini, kamuu tuh selalu ada di kehidupan akuu. sampai titik ini, at least kita adalah <strong>"temen iduppp"</strong>.
+              </p>
+            </div>
+          </article>
+
+          <!-- milestone 4 -->
+          <article class="tl-item reveal">
+            <div class="tl-dot" aria-hidden="true">🌿</div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="date-pill">6 desember 2026</span>
+                <span class="tiny-badge">cibolang, pangalengan</span>
+              </div>
+              <h3>liburan bareng ibu-ibu senam</h3>
+              <p>
+                kamuu liburan bareng ibu-ibu senam ke cibolang, pangalengan. meski katanya secara destinasi nggak begitu seru dan <em>"banyak lalatnya"</em> wkwk, at least kamuu tetep bilang kalau kamuu bersenang-senang di sanaa.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- section 2: scratch foil surprise card -->
-      <section id="sec-scratch" class="card section-card">
+      <!-- section 2: 18 desember 22.16 whatsapp bubble -->
+      <section id="sec-chat" class="card section-card">
         <div class="section-head">
-          <div class="head-row">
-            <span class="mini-tag">02 · gosok kartu kaget</span>
-            <span id="scratch-count" class="tiny-counter">0 kebuka</span>
-          </div>
-          <h2>hadiah kecil buat kaki yang udah sembuh</h2>
-          <p class="section-desc">gosok bagian pink berkilau di bawah pake jari kamuu yaa, isinya bisa fakta seru, pujian, atau hadiah mini!</p>
+          <span class="mini-tag">bab 02 · titik balik paling berdebar</span>
+          <h2>pesan bintang pertama di whatsapp</h2>
+          <p class="section-desc">percakapan kita makin ke sini makin intens dan intim... sampee akhirnya malam itu datang</p>
         </div>
 
-        <div id="scratch-wrap" class="scratch-wrap">
-          <!-- hidden prize underneath -->
-          <div class="scratch-prize">
-            <span id="scratch-reveal-tag" class="rarity-pill">spesial sembuh</span>
-            <div id="scratch-reveal-emoji" class="scratch-emoji" aria-hidden="true">🍓</div>
-            <p id="scratch-reveal-text" class="scratch-text"></p>
-            <p id="scratch-reveal-sub" class="scratch-sub"></p>
-          </div>
-
-          <!-- glittery pink foil canvas -->
-          <canvas id="scratch-canvas" class="scratch-canvas" aria-label="area gosok kartu kejutan"></canvas>
-        </div>
-
-        <div class="scratch-foot">
-          <span id="scratch-pct" class="tiny-note">gosok: 0%</span>
-          <div class="scratch-btns">
-            <button type="button" id="btn-scratch-auto" class="btn btn-soft btn-sm">gosok otomatis</button>
-            <button type="button" id="btn-scratch-next" class="btn btn-primary btn-sm">kartu baru ✦</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- section 3: wheel & happy catch mini-game -->
-      <section id="sec-play" class="card section-card">
-        <div class="section-head">
-          <span class="mini-tag">03 · arena seneng-seneng</span>
-          <h2>mumpung udaa baikann, main bentarr yuk</h2>
-          <p class="section-desc">putar roda rencana jalan/jajan atau tangkap mood bagus buat nambah semangat kamuu</p>
-        </div>
-
-        <div class="segmented-tabs" role="tablist" aria-label="pilihan permainan">
-          <button type="button" class="game-tab is-active" data-tab="wheel" role="tab" aria-selected="true">roda rencana</button>
-          <button type="button" class="game-tab" data-tab="catch" role="tab" aria-selected="false">tangkap mood</button>
-        </div>
-
-        <!-- game 1: spin the wheel -->
-        <div id="panel-wheel" class="game-panel" role="tabpanel">
-          <div class="wheel-stage">
-            <div class="wheel-pointer" aria-hidden="true">▼</div>
-            <canvas id="wheel-canvas" class="wheel-canvas" width="320" height="320" aria-label="roda keberuntungan rencana setelah sembuh"></canvas>
+        <div class="wa-mockup">
+          <!-- whatsapp top bar -->
+          <div class="wa-header">
+            <div class="wa-user">
+              <img src="assets/31des-2.jpg" alt="foto profil sayanggg" class="wa-avatar" />
+              <div>
+                <div class="wa-name">sayanggg ♡</div>
+                <div class="wa-status">online · 18 desember</div>
+              </div>
+            </div>
+            <span class="wa-star-pill" title="pesan berbintang">★ berbintang</span>
           </div>
 
-          <button type="button" id="btn-spin-wheel" class="btn btn-primary btn-full">
-            putar roda sekarang ✨
-          </button>
+          <!-- chat body -->
+          <div class="wa-body">
+            <div class="wa-date-chip">18 desember 2026</div>
 
-          <div id="wheel-result-box" class="wheel-result hidden">
-            <span class="tiny-heading">hasil pilihan semesta buat kamuu:</span>
-            <p id="wheel-result-text" class="wheel-result-text"></p>
+            <button type="button" id="wa-sayang-bubble" class="wa-bubble-btn" aria-label="ketuk bubble pesan sayanggg">
+              <span class="wa-bubble-tail" aria-hidden="true"></span>
+              <span class="wa-bubble-text">sayanggg</span>
+              <span class="wa-bubble-meta">
+                <span class="wa-star-icon" aria-hidden="true">★</span>
+                <span>22.16</span>
+              </span>
+            </button>
+
+            <div class="wa-hint">tap bubble di atas buat kasih love reaction ♡</div>
           </div>
         </div>
 
-        <!-- game 2: tap-catch happy treats -->
-        <div id="panel-catch" class="game-panel hidden" role="tabpanel">
-          <div class="bubble-hud">
-            <div class="hud-pill">skor: <strong id="catch-score">0</strong></div>
-            <div class="hud-pill">rekor: <strong id="catch-best">0</strong></div>
-            <button type="button" id="btn-catch-reset" class="btn-mini">ulang</button>
-          </div>
-
-          <div id="catch-stage" class="catch-stage" aria-label="area tangkap ikon manis"></div>
-          <p id="catch-msg" class="game-note">tap yang lucuu-lucuu yaa (🍓🧋🌸🧸), hindari awan pegell ☁️ hehee!</p>
-        </div>
-      </section>
-
-      <!-- section 4: sleepy note + openable whatsapp envelope -->
-      <section id="sec-envelope" class="card section-card envelope-section">
-        <!-- sleepy developer card -->
-        <div class="sleepy-card">
-          <div class="sleepy-art" aria-hidden="true">
-            <svg viewBox="0 0 180 96" width="160" height="86">
-              <!-- soft moon -->
-              <path d="M148 22a14 14 0 1 1-14 14 11 11 0 0 0 14-14Z" fill="#ffe6a8" stroke="#e4b76e" stroke-width="2" />
-              <!-- cozy pillow & sleeping bunny -->
-              <ellipse cx="86" cy="78" rx="64" ry="12" fill="#ffd9e7" />
-              <rect x="44" y="54" width="84" height="24" rx="12" fill="#f9adc8" stroke="#b9567b" stroke-width="2.4" />
-              <circle cx="72" cy="50" r="19" fill="#fff7fa" stroke="#c9809a" stroke-width="2.6" />
-              <!-- floppy sleepy ears -->
-              <ellipse cx="56" cy="40" rx="6" ry="13" transform="rotate(-48 56 40)" fill="#fff7fa" stroke="#c9809a" stroke-width="2.4" />
-              <ellipse cx="86" cy="36" rx="6" ry="13" transform="rotate(42 86 36)" fill="#fff7fa" stroke="#c9809a" stroke-width="2.4" />
-              <!-- closed sleepy eyes -->
-              <path d="M62 50q4 4 8 0" fill="none" stroke="#5a3846" stroke-width="2.2" stroke-linecap="round" />
-              <path d="M76 50q4 4 8 0" fill="none" stroke="#5a3846" stroke-width="2.2" stroke-linecap="round" />
-              <ellipse cx="61" cy="55" rx="4.5" ry="2.6" fill="#ff9cc0" opacity="0.65" />
-              <ellipse cx="85" cy="55" rx="4.5" ry="2.6" fill="#ff9cc0" opacity="0.65" />
-              <!-- floating zzz -->
-              <text x="102" y="34" fill="#c97b99" font-family="Mali, sans-serif" font-size="13" font-weight="700" class="float-slow">z</text>
-              <text x="112" y="25" fill="#d989a7" font-family="Mali, sans-serif" font-size="15" font-weight="700" class="float-delay">z</text>
-              <text x="124" y="16" fill="#e69ab6" font-family="Mali, sans-serif" font-size="12" font-weight="700" class="twinkle">z</text>
-            </svg>
-          </div>
-
-          <span class="mini-tag">04 · catatan kecil sebelum bobok</span>
-          <blockquote class="sleepy-quote">
-            "maybee yg bikin web inii skrg ketiduran, maaf yaa? he's probably a lil bit tired for today frrr"
-          </blockquote>
-          <p class="sleepy-sub">
-            tapi tenang aja, dia nitipin amplop ini biar kamuu tetep bisa kirim kabar atau pesan manis buat dia baca pas melek nanti ♡
+        <div class="reflection-box">
+          <p class="reflection-lead">damnn, that hit me so harddd.</p>
+          <p class="reflection-copy">
+            bahkan itu pesan bintang pertama yang aku bintangin di whatsapp. after that, kita makin intim aja gitu — yang pada awalnya cuma "temen iduppp", pelan-pelan berubah jadi jauh lebih spesial.
           </p>
         </div>
+      </section>
 
-        <!-- interactive openable envelope -->
-        <div id="envelope-widget" class="envelope-widget">
-          <div class="envelope-box" id="envelope-box">
-            <!-- back pocket -->
-            <div class="env-back"></div>
+      <!-- section 3: gallery of her sweet & pretty pictures -->
+      <section id="sec-gallery" class="card section-card">
+        <div class="section-head">
+          <span class="mini-tag">bab 03 · arsip foto 2026</span>
+          <h2>sweet & pwetty pictures of you</h2>
+          <p class="section-desc">urut dari foto pertama (19 des) sampe yang paling terbaru malam ini (31 des) — tap fotonya buat liat penuh yaa ♡</p>
+        </div>
 
-            <!-- sliding letter paper inside -->
-            <div id="envelope-letter" class="env-letter" aria-hidden="true">
-              <div class="letter-head">
-                <span class="letter-tag">buat dia yang lagi bobok 💌</span>
-                <button type="button" id="btn-close-env" class="text-link">lipat lagi</button>
-              </div>
+        <div class="polaroid-stack">
+          <!-- 19 des #1 (f: glasses & mustache 4-grid) -->
+          <figure class="polaroid reveal">
+            <button type="button" class="polaroid-photo-btn ratio-9-15" data-full="assets/19des-1.jpg" data-date="19 des · foto pertama" data-cap="ini adalah foto kamuu yg paling pertamaa kesimpen di galeri akuu. damnn, she's so prettyy ♡">
+              <img src="assets/19des-1.jpg" alt="foto pertama sayanggg tanggal 19 desember" loading="lazy" />
+              <span class="zoom-hint" aria-hidden="true">🔍</span>
+            </button>
+            <figcaption class="polaroid-cap">
+              <span class="cap-date">19 des · yang pertama</span>
+              <p>ini adalah foto kamuu yg paling pertamaa kesimpen di galeri akuu. damnn, she's so prettyy ♡</p>
+            </figcaption>
+          </figure>
 
-              <p class="letter-hint">klik template cepat di bawah atau tulis sendiri sesuka kamuu:</p>
+          <!-- 19 des #2 (e: foam mask 4-grid) -->
+          <figure class="polaroid reveal">
+            <button type="button" class="polaroid-photo-btn ratio-9-15" data-full="assets/19des-2.jpg" data-date="19 des · foto kedua" data-cap="masih di 19 des, ngirimm lagii nihh. keliatan kann? betapaa lucu & menggemaskannya kamuu!">
+              <img src="assets/19des-2.jpg" alt="foto kedua sayanggg tanggal 19 desember" loading="lazy" />
+              <span class="zoom-hint" aria-hidden="true">🔍</span>
+            </button>
+            <figcaption class="polaroid-cap">
+              <span class="cap-date">19 des · yang kedua</span>
+              <p>masih di tanggal 19 des, ngirimm lagii nihh. keliatan kann? betapaa lucu & menggemaskannya kamuu?</p>
+            </figcaption>
+          </figure>
 
-              <div class="quick-note-wrap">
-                <button type="button" class="quick-note-chip" data-text="makasih yaa udah bikinin web lucuu gini buat akuu ♡">makasih webnya lucuu</button>
-                <button type="button" class="quick-note-chip" data-text="kaki aku beneran udah baikann kok, makasih perhatiannya sayanggg">udah baikann banget</button>
-                <button type="button" class="quick-note-chip" data-text="bobok yang nyenyak yaa kamuu, jangan kecapekan lagii!">selamat bobok yaa</button>
-                <button type="button" class="quick-note-chip" data-text="nanti kalau udah bangun kabarin akuu yaa hehee">bangun nanti chat yaa</button>
-              </div>
+          <!-- 20 des (d: close-up stitch pajamas) -->
+          <figure class="polaroid reveal">
+            <button type="button" class="polaroid-photo-btn ratio-4-5" data-full="assets/20des-lashes.jpg" data-date="20 des · mode eyelashes" data-cap="katanya &quot;cumaa mau nunjukkin eyelashes doang&quot; — woiii, those eyelashes aree cutee so muchhh ✨">
+              <img src="assets/20des-lashes.jpg" alt="foto sayanggg tanggal 20 desember pamer eyelashes" loading="lazy" />
+              <span class="zoom-hint" aria-hidden="true">🔍</span>
+            </button>
+            <figcaption class="polaroid-cap">
+              <span class="cap-date">20 des · eyelashes moment</span>
+              <p>katanya "cumaa mau nunjukkin eyelashes doang", woiii, those eyelashes aree cutee so muchhh ✨</p>
+            </figcaption>
+          </figure>
 
-              <label for="letter-input" class="sr-only">isi pesan di dalam amplop</label>
-              <textarea id="letter-input" class="letter-textarea" rows="4" maxlength="320" placeholder="ketik apa aja di sinii buat dia baca pas bangun nanti... ♡"></textarea>
+          <!-- 22 des (c: prism rainbow) -->
+          <figure class="polaroid reveal">
+            <button type="button" class="polaroid-photo-btn ratio-16-10" data-full="assets/22des-lashes.jpg" data-date="22 des · lovely girl" data-cap="ini punnn samaaa, lovely girl with a lovely eyelashesss ♡">
+              <img src="assets/22des-lashes.jpg" alt="foto sayanggg tanggal 22 desember close up manis" loading="lazy" />
+              <span class="zoom-hint" aria-hidden="true">🔍</span>
+            </button>
+            <figcaption class="polaroid-cap">
+              <span class="cap-date">22 des · lovely girl</span>
+              <p>ini punnn samaaa, lovely girl with a lovely eyelashesss ♡</p>
+            </figcaption>
+          </figure>
 
-              <div id="include-wheel-wrap" class="wheel-attach hidden">
-                <button type="button" id="include-wheel-toggle" class="attach-pill is-on" aria-pressed="true">
-                  <span class="check-circle" aria-hidden="true"></span>
-                  <span id="include-wheel-label">sertain hasil roda rencana</span>
-                </button>
-              </div>
-
-              <button type="button" id="btn-send-wa" class="btn btn-primary btn-full btn-lg">
-                kirimm ke diaa yaa 💌
+          <!-- 31 des jam 22.21 (b & a: pink leopard pair) -->
+          <figure class="polaroid polaroid-twin reveal">
+            <div class="twin-grid">
+              <button type="button" class="polaroid-photo-btn ratio-4-5" data-full="assets/31des-1.jpg" data-date="31 des · 22.21 (foto 1/2)" data-cap="foto terbaru malam ini jam 22.21 woilaa! dari angle abovee makin lucuu & gemess bangettt ♡">
+                <img src="assets/31des-1.jpg" alt="foto terbaru sayanggg jam 22.21 bagian 1" loading="lazy" />
+                <span class="zoom-hint" aria-hidden="true">🔍</span>
               </button>
-
-              <a id="wa-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="wa-fallback hidden">
-                kalau whatsapp belum kebuka otomatis, tap di sinii yaa sayanggg →
-              </a>
+              <button type="button" class="polaroid-photo-btn ratio-4-5" data-full="assets/31des-2.jpg" data-date="31 des · 22.21 (foto 2/2)" data-cap="pasangan fotonya jam 22.21! peace sign paling manis — foto penutup 2026 ♡">
+                <img src="assets/31des-2.jpg" alt="foto terbaru sayanggg jam 22.21 bagian 2" loading="lazy" />
+                <span class="zoom-hint" aria-hidden="true">🔍</span>
+              </button>
             </div>
+            <figcaption class="polaroid-cap">
+              <span class="cap-date">31 des · terbaruuu jam 22.21 woilaa</span>
+              <p>nahhh 2 foto yg tadii itu terbaruuu, kayaknyaa foto terakhir di tahun 2026. kekirim tadi jam 22.21 woilaa — cantikk & gemess maksimal ♡</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-            <!-- envelope front pocket & top flap -->
-            <div class="env-front" aria-hidden="true"></div>
-            <div class="env-flap" aria-hidden="true"></div>
+      <!-- section 4: 174.6 gb storage bar before countdown -->
+      <section id="sec-storage" class="card section-card storage-card">
+        <div class="section-head">
+          <span class="mini-tag">bab 04 · ruang buat 2027</span>
+          <h2>masih muat buanyak foto kita</h2>
+        </div>
 
-            <!-- clickable cover trigger when closed -->
-            <button type="button" id="envelope-trigger" class="env-trigger" aria-label="ketuk untuk membuka amplop rahasia">
-              <span class="wax-seal">♡</span>
-              <span class="env-trigger-text">tap buat buka amplopnya yaa</span>
+        <div class="storage-box">
+          <div class="storage-top">
+            <div>
+              <span class="storage-device">penyimpanan galeri aku</span>
+              <strong class="storage-free-big">tersisa 174,6 gb lagi</strong>
+            </div>
+            <span class="storage-pill">siap banget ✦</span>
+          </div>
+
+          <div class="storage-bar" role="img" aria-label="bar penyimpanan tersisa 174,6 gb kosong untuk foto kita di 2027">
+            <span class="seg-sys" style="width: 24%"></span>
+            <span class="seg-2026" style="width: 7%"></span>
+            <span id="seg-free-pulse" class="seg-free">masih 174,6 gb kosong!</span>
+          </div>
+
+          <div class="storage-legend">
+            <span><i class="dot dot-sys"></i> sistem & app</span>
+            <span><i class="dot dot-her"></i> foto kamu 2026</span>
+            <span><i class="dot dot-free"></i> jatah foto kita 2027 (174,6 gb)</span>
+          </div>
+        </div>
+
+        <p class="storage-msg">
+          penyimpanan aku masih ada <strong>174,6 gb</strong> lagi — masih sangattt buanyak buat nampung foto kamuu, maupun foto kita di 2027 nanti.
+        </p>
+
+        <div class="promise-callout">
+          "kunantikann foto kitaa bareng nya yaaa, yg banyaak banyaakk ♡"
+        </div>
+      </section>
+
+      <!-- section 5: realtime countdown & midnight 2027 celebration -->
+      <section id="sec-countdown" class="card section-card countdown-section">
+        <!-- before 00:00:00 -->
+        <div id="countdown-active-view">
+          <div class="section-head center-head">
+            <span class="mini-tag">bab 05 · detik-detik pergantian tahun</span>
+            <h2>menuju tahun baru 2027</h2>
+            <p class="section-desc">realtime countdown sampe 00.00 — tungguin bareng yaa sayanggg ♡</p>
+          </div>
+
+          <div class="cd-grid" aria-live="off">
+            <div id="cd-days-box" class="cd-box hidden">
+              <span id="cd-days" class="cd-num">00</span>
+              <span class="cd-unit">hari</span>
+            </div>
+            <div class="cd-box">
+              <span id="cd-hours" class="cd-num">00</span>
+              <span class="cd-unit">jam</span>
+            </div>
+            <div class="cd-sep" aria-hidden="true">:</div>
+            <div class="cd-box">
+              <span id="cd-mins" class="cd-num">00</span>
+              <span class="cd-unit">menit</span>
+            </div>
+            <div class="cd-sep" aria-hidden="true">:</div>
+            <div class="cd-box cd-box-sec">
+              <span id="cd-secs" class="cd-num">00</span>
+              <span class="cd-unit">detik</span>
+            </div>
+          </div>
+
+          <div class="cd-clock-row">
+            <span class="pulse-tiny" aria-hidden="true"></span>
+            <span id="cd-now-clock">sekarang jam --:--:--</span>
+          </div>
+
+          <div class="wishes-wait">
+            <span class="sub-label">tap harapan kecil sambil nunggu 00.00:</span>
+            <div class="wish-chips">
+              <button type="button" class="wish-pill" data-wish="tetep stick together terus di 2027 ♡">stick together terus</button>
+              <button type="button" class="wish-pill" data-wish="foto bareng yang banyaak banyaakk 📸">foto bareng banyaak</button>
+              <button type="button" class="wish-pill" data-wish="sehat & seneng terus buat kamuu 🌸">sehat & bahagia selalu</button>
+              <button type="button" class="wish-pill" data-wish="lebih banyak momen manis baru ✨">lebih banyak momen lucuu</button>
+            </div>
+            <p id="wish-feedback" class="wish-feedback">ketuk harapan di atas buat kirim doa baik ke 2027 nanti ♡</p>
+          </div>
+        </div>
+
+        <!-- >= 00:00:00 jan 1, 2027 -->
+        <div id="newyear-view" class="newyear-view hidden">
+          <div class="ny-badge">✦ 01 januari 2027 · 00:00 ✦</div>
+          <div class="ny-year">2027</div>
+          <h2 class="ny-title">happy new year 2027, sayanggg!!</h2>
+
+          <div class="ny-letter-card">
+            <p>
+              sampee sekarang akuu bersyukuur banget adaa kamu di kehidupann aku, aku harap di tahun ini, dan kedepan depannyaa kitaa tetep stick together yaaa?
+            </p>
+            <p class="ny-love-line">
+              happy new year sayangkuu, i love u 3000.
+            </p>
+          </div>
+
+          <div class="ny-gratitude-grid">
+            <div class="ny-mini-box">
+              <span class="ny-mini-icon" aria-hidden="true">🙏</span>
+              <strong>bersyukur</strong>
+              <span>dari balesan status 23 nov sampai jadi "sayanggg" di 18 des, semua kebetulan terbaik di 2026</span>
+            </div>
+            <div class="ny-mini-box">
+              <span class="ny-mini-icon" aria-hidden="true">🌷</span>
+              <strong>harapan 2027</strong>
+              <span>semoga kita selalu sehat, saling jaga, makin deket, dan ngisi 174,6 gb itu bareng-bareng</span>
+            </div>
+          </div>
+
+          <div class="ny-actions">
+            <button type="button" id="btn-fireworks" class="btn btn-primary btn-full">
+              nyalakan kembang api lagii 🎆
+            </button>
+            <button type="button" id="btn-ny-hug" class="btn btn-soft btn-full">
+              kirim peluk tahun baru ♡ (<span id="ny-hug-count">0</span>)
             </button>
           </div>
         </div>
       </section>
 
-      <!-- cozy ending footer -->
+      <!-- footer -->
       <footer class="card footer-card">
         <p class="footer-note">
-          jaga kesehatan terus yaa sayanggg. seneng banget liat kakinya udah baikann — semoga langkah kamuu ke depannya selalu ringan & penuh hal baik ♡
+          makasih udah jadi bagian paling hangat di akhir 2026 ku. selamat melangkah ke 2027 bareng-bareng yaa sayanggg ♡
         </p>
-        <p class="footer-sign">dibikin dengan sayanggg · meski matanya udah merem dikit</p>
+        <p class="footer-sign">temen iduppp · dari kelas 5 sd, 2026, 2027, dan seterusnya</p>
       </footer>
     </main>
+  </div>
+
+  <!-- unobtrusive floating music player: those eyes -->
+  <aside id="music-pill" class="music-pill" aria-label="pemutar lagu those eyes">
+    <audio id="bg-audio" src="assets/those-eyes.mp3" preload="auto" loop></audio>
+
+    <button type="button" id="btn-play-pause" class="music-play-btn" aria-label="putar atau jeda lagu those eyes">
+      <img id="music-cover" src="assets/those-eyes-cover.jpg" alt="cover album those eyes" class="music-cover" />
+      <span class="play-overlay" aria-hidden="true">
+        <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M8 5.5v13l10-6.5-10-6.5Z"></path>
+        </svg>
+        <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <rect x="6.5" y="5.5" width="4" height="13" rx="1.2"></rect>
+          <rect x="13.5" y="5.5" width="4" height="13" rx="1.2"></rect>
+        </svg>
+      </span>
+    </button>
+
+    <div class="music-meta">
+      <div class="music-title-row">
+        <span class="music-title">those eyes</span>
+        <span class="music-dot" aria-hidden="true">·</span>
+        <span class="music-artist">new west</span>
+      </div>
+      <div class="music-bar" aria-hidden="true">
+        <div id="music-progress-fill" class="music-bar-fill"></div>
+      </div>
+    </div>
+
+    <button type="button" id="btn-toggle-mini" class="music-min-btn" aria-label="kecilkan atau besarkan pemutar lagu" title="kecilkan player">
+      <span id="min-btn-icon">−</span>
+    </button>
+  </aside>
+
+  <!-- photo lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="pratinjau foto penuh">
+    <div class="lightbox-card">
+      <button type="button" id="btn-close-lightbox" class="lightbox-close" aria-label="tutup foto">✕</button>
+      <img id="lightbox-img" src="" alt="foto penuh sayanggg" class="lightbox-img" />
+      <div class="lightbox-info">
+        <span id="lightbox-date" class="cap-date"></span>
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
   </div>
 
   <!-- toast -->
